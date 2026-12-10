@@ -190,7 +190,7 @@ export const en: SiteTranslations = {
     cards: [
       {
         id: "ios",
-        badge: "iOS 13.0+",
+        badge: "iOS 17.0+",
         title: "iPhone & iPad App",
         subtitle: "Native Tauri v2 shell tuned for Dynamic Island & safe areas",
         meta: "Bundle ID: com.gloscai.watermark",
@@ -294,7 +294,7 @@ export const en: SiteTranslations = {
         id: "mobile",
         question: "What permissions do the iOS and Android apps require?",
         answer:
-          "Only standard photo/file access when you choose to import or save images (iOS 13.0+ and Android 7.0+ / API 24+). No location, contacts, or background tracking permissions are requested.",
+          "Only standard photo/file access when you choose to import or save images (iOS 17.0+ and Android 7.0+ / API 24+). No location, contacts, or background tracking permissions are requested.",
       },
       {
         id: "license",

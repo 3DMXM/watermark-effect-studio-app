@@ -190,7 +190,7 @@ export const ar: SiteTranslations = {
     cards: [
       {
         id: "ios",
-        badge: "iOS 13.0+",
+        badge: "iOS 17.0+",
         title: "تطبيق iPhone وiPad",
         subtitle: "حاوية Tauri v2 أصيلة متوافقة مع المناطق الآمنة للشاشة",
         meta: "Bundle ID: com.gloscai.watermark",
@@ -294,7 +294,7 @@ export const ar: SiteTranslations = {
         id: "mobile",
         question: "ما الأذونات التي تطلبها نسخ iOS وAndroid؟",
         answer:
-          "إذن الوصول إلى الصور والملفات عند الاستيراد أو الحفظ فقط (iOS 13.0+ وAndroid 7.0+)، دون طلب الموقع أو جهات الاتصال.",
+          "إذن الوصول إلى الصور والملفات عند الاستيراد أو الحفظ فقط (iOS 17.0+ وAndroid 7.0+)، دون طلب الموقع أو جهات الاتصال.",
       },
       {
         id: "license",

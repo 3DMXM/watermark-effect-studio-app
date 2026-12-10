@@ -190,7 +190,7 @@ export const pt: SiteTranslations = {
     cards: [
       {
         id: "ios",
-        badge: "iOS 13.0+",
+        badge: "iOS 17.0+",
         title: "App para iPhone e iPad",
         subtitle: "Container nativo Tauri v2 ajustado para Dynamic Island e áreas seguras",
         meta: "Bundle ID: com.gloscai.watermark",
@@ -294,7 +294,7 @@ export const pt: SiteTranslations = {
         id: "mobile",
         question: "Quais permissões os apps de iOS e Android pedem?",
         answer:
-          "Apenas acesso a fotos e arquivos quando você importa ou salva imagens (iOS 13.0+ e Android 7.0+). Nenhuma permissão de localização ou contatos é solicitada.",
+          "Apenas acesso a fotos e arquivos quando você importa ou salva imagens (iOS 17.0+ e Android 7.0+). Nenhuma permissão de localização ou contatos é solicitada.",
       },
       {
         id: "license",

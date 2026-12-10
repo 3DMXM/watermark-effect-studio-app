@@ -190,7 +190,7 @@ export const ko: SiteTranslations = {
     cards: [
       {
         id: "ios",
-        badge: "iOS 13.0+",
+        badge: "iOS 17.0+",
         title: "iPhone 및 iPad 앱",
         subtitle: "Tauri v2 네이티브 · 다이내믹 아일랜드 및 안전 영역 완벽 대응",
         meta: "Bundle ID: com.gloscai.watermark",
@@ -294,7 +294,7 @@ export const ko: SiteTranslations = {
         id: "mobile",
         question: "iOS와 Android 앱은 어떤 권한을 요청하나요?",
         answer:
-          "이미지를 불러오거나 저장할 때 필요한 사진·파일 접근 권한만 요청합니다(iOS 13.0+ / Android 7.0+). 위치 정보나 연락처 권한은 요구하지 않습니다.",
+          "이미지를 불러오거나 저장할 때 필요한 사진·파일 접근 권한만 요청합니다(iOS 17.0+ / Android 7.0+). 위치 정보나 연락처 권한은 요구하지 않습니다.",
       },
       {
         id: "license",

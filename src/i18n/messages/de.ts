@@ -190,7 +190,7 @@ export const de: SiteTranslations = {
     cards: [
       {
         id: "ios",
-        badge: "iOS 13.0+",
+        badge: "iOS 17.0+",
         title: "iPhone- & iPad-App",
         subtitle: "Nativer Tauri-v2-Container · Optimiert für Dynamic Island & Safe Area",
         meta: "Bundle-ID: com.gloscai.watermark",
@@ -294,7 +294,7 @@ export const de: SiteTranslations = {
         id: "mobile",
         question: "Welche Berechtigungen benötigen die iOS- und Android-Apps?",
         answer:
-          "Lediglich Zugriff auf Fotos bzw. Dateien beim Importieren oder Speichern (iOS 13.0+ / Android 7.0+). Standort- oder Kontaktdaten werden nicht abgefragt.",
+          "Lediglich Zugriff auf Fotos bzw. Dateien beim Importieren oder Speichern (iOS 17.0+ / Android 7.0+). Standort- oder Kontaktdaten werden nicht abgefragt.",
       },
       {
         id: "license",

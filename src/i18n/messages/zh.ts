@@ -190,7 +190,7 @@ export const zh: SiteTranslations = {
     cards: [
       {
         id: "ios",
-        badge: "iOS 13.0+",
+        badge: "iOS 17.0+",
         title: "iPhone 与 iPad 客户端",
         subtitle: "原生 Tauri v2 容器 · 丝滑适配灵动岛与刘海屏安全区",
         meta: "包名：com.gloscai.watermark",
@@ -294,7 +294,7 @@ export const zh: SiteTranslations = {
         id: "mobile",
         question: "iOS 和 Android 客户端需要哪些系统权限？",
         answer:
-          "移动端仅在导入本地图片与导出成品时请求相册读取/保存权限（Android 7.0+ / iOS 13.0+），不索取定位、通讯录或后台常驻权限。",
+          "移动端仅在导入本地图片与导出成品时请求相册读取/保存权限（Android 7.0+ / iOS 17.0+），不索取定位、通讯录或后台常驻权限。",
       },
       {
         id: "license",
