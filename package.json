@@ -1,0 +1,21 @@
+{
+  "name": "watermark-effect-studio-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sync:app": "node scripts/sync-web-dist.mjs",
+    "icons:tauri": "yarn tauri icon assets/app-icon.png --ios-color \"#101524\"",
+    "tauri": "tauri",
+    "tauri:ios:init": "bash scripts/tauri-ios.sh init",
+    "tauri:ios:dev": "bash scripts/tauri-ios.sh dev",
+    "tauri:ios:build": "bash scripts/tauri-ios.sh build",
+    "tauri:android:init": "bash scripts/tauri-android.sh init",
+    "tauri:android:dev": "bash scripts/tauri-android.sh dev",
+    "tauri:android:build": "bash scripts/tauri-android.sh build",
+    "website:dev": "yarn --cwd website dev",
+    "website:build": "yarn --cwd website build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

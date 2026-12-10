@@ -1,0 +1,132 @@
+name: watermark-studio
+options:
+  bundleIdPrefix: com.gloscai.watermark
+  deploymentTarget:
+    iOS: 13.0
+fileGroups: [../../src]
+configs:
+  debug: debug
+  release: release
+settingGroups:
+  app:
+    base:
+      PRODUCT_NAME: WatermarkStudio
+      PRODUCT_BUNDLE_IDENTIFIER: com.gloscai.watermark
+targetTemplates:
+  app:
+    type: application
+    sources:
+      - path: Sources
+    scheme:
+      environmentVariables:
+        RUST_BACKTRACE: full
+        RUST_LOG: info
+    settings:
+      groups: [app]
+targets:
+  watermark-studio_iOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Assets.xcassets
+      # Exclude built static libs: regenerating with xcodegen after a build
+      # otherwise turns the per-configuration libapp.a copies into colliding
+      # resources ("Multiple commands produce …/libapp.a"). They are linked
+      # via LIBRARY_SEARCH_PATHS, never bundled as resources.
+      - path: Externals
+        excludes: ["**/*.a"]
+      - path: watermark-studio_iOS
+      - path: assets
+        buildPhase: resources
+        type: folder
+      - path: LaunchScreen.storyboard
+    info:
+      path: watermark-studio_iOS/Info.plist
+      properties:
+        LSRequiresIPhoneOS: true
+        UILaunchStoryboardName: LaunchScreen
+        UIRequiredDeviceCapabilities: [arm64, metal]
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        CFBundleShortVersionString: 1.0.0
+        CFBundleVersion: "1"
+        CFBundleDisplayName: 水印工坊
+        CFBundleName: 水印工坊
+        NSPhotoLibraryUsageDescription: 水印工坊需要访问您的相册以选择底图和水印素材图片，所有处理均在本地完成。
+        NSPhotoLibraryAddUsageDescription: 水印工坊需要保存权限，以便将您导出的水印成品图片保存到相册。
+        NSCameraUsageDescription: 水印工坊需要访问相机，以便拍摄图片并直接在本地进行水印与光学滤镜处理。
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        ITSAppUsesNonExemptEncryption: false
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+    entitlements:
+      path: watermark-studio_iOS/watermark-studio_iOS.entitlements
+    scheme:
+      environmentVariables:
+        RUST_BACKTRACE: full
+        RUST_LOG: info
+    settings:
+      base:
+        ENABLE_BITCODE: false
+        ARCHS: [arm64]
+        VALID_ARCHS: arm64 
+        LIBRARY_SEARCH_PATHS[arch=x86_64]: $(inherited) $(PROJECT_DIR)/Externals/x86_64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)
+        LIBRARY_SEARCH_PATHS[arch=arm64]: $(inherited) $(PROJECT_DIR)/Externals/arm64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)
+        ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: true
+        EXCLUDED_ARCHS[sdk=iphoneos*]: x86_64
+      groups: [app]
+    dependencies:
+      - framework: libapp.a
+        embed: false
+      - sdk: CoreGraphics.framework
+      - sdk: Metal.framework
+      - sdk: MetalKit.framework
+      - sdk: QuartzCore.framework
+      - sdk: Security.framework
+      - sdk: UIKit.framework
+      - sdk: WebKit.framework
+    preBuildScripts:
+      - script: |
+          if [ -f "${SRCROOT}/.tauri/cli-options-server.json" ] && yarn tauri ios xcode-script -v --platform "${PLATFORM_DISPLAY_NAME:?}" --sdk-root "${SDKROOT:?}" --framework-search-paths "${FRAMEWORK_SEARCH_PATHS:?}" --header-search-paths "${HEADER_SEARCH_PATHS:?}" --gcc-preprocessor-definitions "${GCC_PREPROCESSOR_DEFINITIONS:-}" --configuration "${CONFIGURATION:?}" ${FORCE_COLOR} ${ARCHS:?}; then
+            exit 0
+          else
+            REPO_ROOT="${SRCROOT}/../../.."
+            cd "${REPO_ROOT}"
+            yarn sync:app
+            rm -rf "${SRCROOT}/assets"
+            mkdir -p "${SRCROOT}/assets"
+            cp -R "${REPO_ROOT}/app-dist/." "${SRCROOT}/assets/"
+            PROFILE_ARG=""
+            PROFILE_DIR="debug"
+            if [ "${CONFIGURATION}" = "release" ]; then
+              PROFILE_ARG="--release"
+              PROFILE_DIR="release"
+            fi
+            for ARCH in ${ARCHS:?}; do
+              if echo "${PLATFORM_NAME:-}" | grep -qi "simulator"; then
+                if [ "${ARCH}" = "x86_64" ]; then
+                  RUST_TARGET="x86_64-apple-ios"
+                else
+                  RUST_TARGET="aarch64-apple-ios-sim"
+                fi
+              else
+                RUST_TARGET="aarch64-apple-ios"
+              fi
+              cargo build --manifest-path "${REPO_ROOT}/src-tauri/Cargo.toml" --target "${RUST_TARGET}" ${PROFILE_ARG}
+              mkdir -p "${SRCROOT}/Externals/${ARCH}/${CONFIGURATION}"
+              cp "${REPO_ROOT}/src-tauri/target/${RUST_TARGET}/${PROFILE_DIR}/libwatermark_studio_lib.a" "${SRCROOT}/Externals/${ARCH}/${CONFIGURATION}/libapp.a"
+            done
+          fi
+        name: Build Rust Code
+        basedOnDependencyAnalysis: false
+        outputFiles:
+          - $(SRCROOT)/Externals/x86_64/${CONFIGURATION}/libapp.a
+          - $(SRCROOT)/Externals/arm64/${CONFIGURATION}/libapp.a

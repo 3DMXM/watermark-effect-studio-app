@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>水印工坊 · Watermark Effect Studio</title>
+    <meta
+      name="description"
+      content="纯前端免费开源的多图层水印排版与 99 款实时光学质感滤镜工作台。100% 本地离线运算不上传，支持 iOS、Android 与 Web 单文件离线使用。"
+    />
+    <meta
+      name="keywords"
+      content="水印工坊,Watermark Effect Studio,光学水印,冰透凝霜,掐丝珐琅,折光滤镜,防盗水印,开源工具,com.gloscai.watermark"
+    />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="水印工坊 · Watermark Effect Studio" />
+    <meta
+      property="og:description"
+      content="99 款实时光学质感与水印滤镜，100% 本地离线运算，永久免费开源。"
+    />
+    <meta property="og:image" content="/og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var key = "wes-theme";
+          var stored = localStorage.getItem(key);
+          var theme = stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+          var isDark =
+            theme === "dark" ||
+            (theme === "system" &&
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var root = document.documentElement;
+          root.classList.remove("light", "dark");
+          root.classList.add(isDark ? "dark" : "light");
+          root.style.colorScheme = isDark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

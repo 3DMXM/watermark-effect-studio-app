@@ -1,0 +1,199 @@
+{
+  "appId": "com.gloscai.watermark",
+  "siteUrl": "https://watermark.gloscai.com",
+  "repoUrl": "https://github.com/anzhe7228/watermark-effect-studio",
+  "webStudioUrl": "https://anzhe7228.github.io/watermark-effect-studio/",
+  "offlineFileUrl": "https://github.com/anzhe7228/watermark-effect-studio/blob/main/index.html",
+  "locales": {
+    "zh": {
+      "code": "zh",
+      "htmlLang": "zh-CN",
+      "hreflang": "zh-CN",
+      "dir": "ltr",
+      "nativeName": "简体中文",
+      "shortLabel": "中文",
+      "appName": "水印工坊",
+      "title": "水印工坊 — 99 款实时光学质感与防盗水印工作台 | 免费开源离线",
+      "description": "水印工坊（Watermark Effect Studio）是一款纯本地离线运行的多图层水印与光学滤镜工作室。内置 99 款冰透凝霜、掐丝珐琅、日漫贴纸与 WebGL2 折光滤镜，支持 iOS、Android 与浏览器单文件离线使用。",
+      "keywords": "水印工坊,水印效果工作室,光学水印,冰透凝霜,掐丝珐琅,日漫贴纸,折光滤镜,防盗水印,去白底,开源工具,com.gloscai.watermark",
+      "noscriptTagline": "99 款实时光学质感与水印滤镜 · 100% 本地离线运算 · 永久免费开源",
+      "noscriptFeatures": [
+        "99 款光学质感与水印滤镜（古风质感、稿风立体、日漫贴纸、WebGL2 折光、全屏防盗）",
+        "智能多段填色与 6 色精选预设，支持画笔涂抹与局部套索改色",
+        "多图层文件夹编组与一键提取线稿，透明底 PNG 超清导出",
+        "100% 本地 Canvas 与 WebGL2 运算，零服务器上传，支持 iOS / Android 原生应用与单文件离线"
+      ]
+    },
+    "en": {
+      "code": "en",
+      "htmlLang": "en",
+      "hreflang": "en",
+      "dir": "ltr",
+      "nativeName": "English",
+      "shortLabel": "EN",
+      "appName": "Watermark Effect Studio",
+      "title": "Watermark Effect Studio — 99 Real-Time Optical & Anti-Theft Watermark Effects | Free & Open Source",
+      "description": "Watermark Effect Studio is a 100% local, offline-first multi-layer watermark and optical shader studio. Explore 99 crafted effects including ice frost, cloisonne enamel, anime stickers, and WebGL2 refraction on iOS, Android, and Web.",
+      "keywords": "Watermark Effect Studio,optical watermark,glass refraction filter,anime sticker watermark,anti-theft watermark,offline image editor,open source,com.gloscai.watermark",
+      "noscriptTagline": "99 Real-Time Optical & Watermark Effects · 100% Local Offline Processing · Free & Open Source",
+      "noscriptFeatures": [
+        "99 optical & watermark filters spanning Classical Frost, Relief Craft, Anime Stickers, WebGL2 Refraction, and Fullscreen Anti-Theft",
+        "Smart multi-stop gradient coloring with curated 6-color presets and freehand brush painting",
+        "Multi-layer grouping, one-click line-art extraction, and lossless transparent PNG export",
+        "100% local Canvas & WebGL2 computation with zero uploads across iOS, Android, and single-file Web"
+      ]
+    },
+    "jp": {
+      "code": "jp",
+      "htmlLang": "ja",
+      "hreflang": "ja",
+      "dir": "ltr",
+      "nativeName": "日本語",
+      "shortLabel": "日本語",
+      "appName": "透かし工房",
+      "title": "透かし工房（Watermark Effect Studio）— 99 種のリアルタイム光学質感＆盗用防止透かしスタジオ",
+      "description": "透かし工房は完全ローカル・オフライン動作のマルチレイヤー透かし＆光学フィルタースタジオです。氷結フロスト、七宝焼、アニメ風ステッカー、WebGL2 屈折など 99 種の効果を iOS・Android・Web で無料利用できます。",
+      "keywords": "透かし工房,Watermark Effect Studio,光学透かし,WebGL2 屈折,アニメステッカー,盗用防止透かし,オフライン画像編集,オープンソース,com.gloscai.watermark",
+      "noscriptTagline": "99 種のリアルタイム光学＆透かしエフェクト · 完全ローカルオフライン処理 · 無料オープンソース",
+      "noscriptFeatures": [
+        "古典フロスト、立体レリーフ、アニメステッカー、WebGL2 屈折、全画面盗用防止の 99 種類",
+        "マルチストップグラデーションと 6 色プリセット、自由ブラシ塗り分けに対応",
+        "マルチレイヤーグループ化、ワンクリック線画抽出、高精細透過 PNG 書き出し",
+        "サーバー送信ゼロの完全ローカル Canvas・WebGL2 演算（iOS / Android / 単一 HTML 対応）"
+      ]
+    },
+    "ko": {
+      "code": "ko",
+      "htmlLang": "ko",
+      "hreflang": "ko",
+      "dir": "ltr",
+      "nativeName": "한국어",
+      "shortLabel": "한국어",
+      "appName": "워터마크 공방",
+      "title": "워터마크 공방 (Watermark Effect Studio) — 99가지 실시간 광학 질감 및 도용 방지 워터마크",
+      "description": "워터마크 공방은 100% 로컬 오프라인으로 동작하는 멀티 레이어 워터마크·광학 셰이더 스튜디오입니다. 빙결 서리, 칠보 에나멜, 애니 스티커, WebGL2 굴절 필터 등 99종 효과를 iOS, Android, 웹에서 무료로 사용하세요.",
+      "keywords": "워터마크 공방,Watermark Effect Studio,광학 워터마크,유리 굴절 필터,애니 스티커,도용 방지 워터마크,오프라인 편집기,오픈소스,com.gloscai.watermark",
+      "noscriptTagline": "99가지 실시간 광학 및 워터마크 효과 · 100% 로컬 오프라인 연산 · 무료 오픈소스",
+      "noscriptFeatures": [
+        "고전 서리·부조 입체·애니 스티커·WebGL2 굴절·전체 화면 도용 방지 등 99종 필터",
+        "다중 그라데이션 채색 및 6색 프리셋, 브러시·올가미 부분 색칠 지원",
+        "멀티 레이어 그룹화, 원클릭 선화 추출 및 무손실 투명 PNG 내보내기",
+        "서버 업로드 없는 100% 로컬 Canvas/WebGL2 처리 (iOS, Android, 단일 파일 웹 지원)"
+      ]
+    },
+    "fr": {
+      "code": "fr",
+      "htmlLang": "fr",
+      "hreflang": "fr",
+      "dir": "ltr",
+      "nativeName": "Français",
+      "shortLabel": "FR",
+      "appName": "Atelier Filigrane",
+      "title": "Atelier Filigrane (Watermark Effect Studio) — 99 effets optiques et filigranes en temps réel",
+      "description": "Atelier Filigrane est un studio open source 100 % local et hors ligne de filigranes multicouches et de filtres optiques. Profitez de 99 rendus — givre, émail cloisonné, stickers anime et réfraction WebGL2 — sur iOS, Android et Web.",
+      "keywords": "Atelier Filigrane,Watermark Effect Studio,filigrane optique,réfraction WebGL2,anti-vol image,éditeur hors ligne,open source,com.gloscai.watermark",
+      "noscriptTagline": "99 effets optiques et filigranes en temps réel · Traitement 100 % local hors ligne · Gratuit et open source",
+      "noscriptFeatures": [
+        "99 filtres optiques : givre cristallin, relief satiné, stickers anime, réfraction WebGL2 et grille antivol",
+        "Coloration multi-étapes et palettes 6 couleurs avec pinceau libre et sélection lasso",
+        "Groupes multicouches, extraction de line-art en un clic et export PNG transparent haute définition",
+        "Calcul 100 % local via Canvas et WebGL2 sans aucun envoi serveur (iOS, Android et fichier Web autonome)"
+      ]
+    },
+    "de": {
+      "code": "de",
+      "htmlLang": "de",
+      "hreflang": "de",
+      "dir": "ltr",
+      "nativeName": "Deutsch",
+      "shortLabel": "DE",
+      "appName": "Wasserzeichen-Studio",
+      "title": "Wasserzeichen-Studio (Watermark Effect Studio) — 99 optische Echtzeit- & Schutz-Wasserzeichen",
+      "description": "Wasserzeichen-Studio ist ein 100 % lokales, offline-fähiges Open-Source-Studio für mehrschichtige Wasserzeichen und optische Shader. 99 Effekte wie Eisreif, Cloisonné-Emaille, Anime-Sticker und WebGL2-Brechung für iOS, Android und Web.",
+      "keywords": "Wasserzeichen-Studio,Watermark Effect Studio,optisches Wasserzeichen,WebGL2 Brechung,Kopierschutz,Offline Editor,Open Source,com.gloscai.watermark",
+      "noscriptTagline": "99 optische Echtzeit- & Wasserzeichen-Effekte · 100 % lokal & offline · Kostenlos & Open Source",
+      "noscriptFeatures": [
+        "99 optische & Schutzfilter: Eisreif, Relief-Glanz, Anime-Sticker, WebGL2-Brechung und Vollbild-Schutzraster",
+        "Intelligente Mehrpunkt-Farbverläufe mit 6-Farben-Presets und freiem Pinselwerkzeug",
+        "Ebenengruppen, Ein-Klick-Lineart-Extraktion und verlustfreier transparenter PNG-Export",
+        "100 % lokale Canvas- & WebGL2-Berechnung ohne Server-Upload für iOS, Android und Offline-HTML"
+      ]
+    },
+    "es": {
+      "code": "es",
+      "htmlLang": "es",
+      "hreflang": "es",
+      "dir": "ltr",
+      "nativeName": "Español",
+      "shortLabel": "ES",
+      "appName": "Estudio Marca de Agua",
+      "title": "Estudio Marca de Agua (Watermark Effect Studio) — 99 efectos ópticos y marcas de agua en tiempo real",
+      "description": "Estudio Marca de Agua es un taller de código abierto 100 % local y sin conexión para marcas de agua multicapa y filtros ópticos. 99 efectos — escarcha cristalina, esmalte cloisonné, stickers anime y refracción WebGL2 — en iOS, Android y Web.",
+      "keywords": "Estudio Marca de Agua,Watermark Effect Studio,marca de agua óptica,refracción WebGL2,antirrobo,editor sin conexión,código abierto,com.gloscai.watermark",
+      "noscriptTagline": "99 efectos ópticos y marcas de agua en tiempo real · 100 % local sin conexión · Gratis y de código abierto",
+      "noscriptFeatures": [
+        "99 filtros ópticos y de marca de agua: escarcha clásica, relieve satinado, stickers anime, refracción WebGL2 y malla antirrobo",
+        "Coloración degradada inteligente con paletas de 6 colores y pincel de pintura libre",
+        "Agrupación multicapa, extracción de line-art en un clic y exportación PNG transparente de alta definición",
+        "Procesamiento 100 % local en Canvas y WebGL2 sin subir archivos (iOS, Android y archivo Web único)"
+      ]
+    },
+    "pt": {
+      "code": "pt",
+      "htmlLang": "pt",
+      "hreflang": "pt",
+      "dir": "ltr",
+      "nativeName": "Português",
+      "shortLabel": "PT",
+      "appName": "Estúdio Marca d'Água",
+      "title": "Estúdio Marca d'Água (Watermark Effect Studio) — 99 efeitos ópticos e marcas d'água em tempo real",
+      "description": "Estúdio Marca d'Água é um estúdio open source 100% local e offline para marcas d'água multicamadas e shaders ópticos. Explore 99 efeitos — geada cristalina, esmalte cloisonné, adesivos anime e refração WebGL2 — no iOS, Android e Web.",
+      "keywords": "Estúdio Marca d'Água,Watermark Effect Studio,marca d'água óptica,refração WebGL2,antifurto,editor offline,código aberto,com.gloscai.watermark",
+      "noscriptTagline": "99 efeitos ópticos e marcas d'água em tempo real · Processamento 100% local offline · Gratuito e código aberto",
+      "noscriptFeatures": [
+        "99 filtros ópticos e de proteção: geada clássica, relevo acetinado, adesivos anime, refração WebGL2 e grade antifurto",
+        "Coloração gradiente inteligente com paletas de 6 cores e pincel livre",
+        "Agrupamento multicamadas, extração de line-art em um clique e exportação PNG transparente em alta definição",
+        "Computação 100% local em Canvas e WebGL2 sem envio a servidores (iOS, Android e Web em arquivo único)"
+      ]
+    },
+    "ru": {
+      "code": "ru",
+      "htmlLang": "ru",
+      "hreflang": "ru",
+      "dir": "ltr",
+      "nativeName": "Русский",
+      "shortLabel": "RU",
+      "appName": "Студия Водяных Знаков",
+      "title": "Студия Водяных Знаков (Watermark Effect Studio) — 99 оптических эффектов и защита изображений",
+      "description": "Студия Водяных Знаков — полностью локальный офлайн-редактор с открытым исходным кодом для многослойных водяных знаков и оптических фильтров. 99 эффектов: ледяной иней, перегородчатая эмаль, аниме-стикеры и преломление WebGL2 на iOS, Android и Web.",
+      "keywords": "Студия Водяных Знаков,Watermark Effect Studio,оптический водяной знак,преломление WebGL2,защита от кражи,офлайн редактор,открытый код,com.gloscai.watermark",
+      "noscriptTagline": "99 оптических эффектов и водяных знаков в реальном времени · 100% локально и офлайн · Бесплатно и открытый код",
+      "noscriptFeatures": [
+        "99 оптических фильтров: морозный хрусталь, рельефный глянец, аниме-стикеры, преломление WebGL2 и защитная сетка",
+        "Умная многоступенчатая окраска с палитрами из 6 цветов и свободной кистью",
+        "Группировка слоев, извлечение лайнарта в один клик и экспорт прозрачного PNG без потерь",
+        "100% локальные вычисления Canvas и WebGL2 без загрузки на сервер (iOS, Android и автономный HTML)"
+      ]
+    },
+    "ar": {
+      "code": "ar",
+      "htmlLang": "ar",
+      "hreflang": "ar",
+      "dir": "rtl",
+      "nativeName": "العربية",
+      "shortLabel": "العربية",
+      "appName": "استوديو العلامات المائية",
+      "title": "استوديو العلامات المائية (Watermark Effect Studio) — 99 تأثيراً بصرياً وحماية فورية دون اتصال",
+      "description": "استوديو العلامات المائية هو تطبيق مفتوح المصدر يعمل محلياً بنسبة 100% دون إنترنت لتصميم العلامات المائية متعددة الطبقات والفلاتر البصرية. يضم 99 تأثيراً من الصقيع الزجاجي والمينا وملصقات الأنمي وانكسار WebGL2 على iOS وAndroid والويب.",
+      "keywords": "استوديو العلامات المائية,Watermark Effect Studio,علامة مائية بصرية,انكسار WebGL2,حماية الصور,محرر بدون انترنت,مفتوح المصدر,com.gloscai.watermark",
+      "noscriptTagline": "99 تأثيراً بصرياً وعلامة مائية بالوقت الفعلي · معالجة محلية 100% دون اتصال · مجاني ومفتوح المصدر",
+      "noscriptFeatures": [
+        "99 تأثيراً بصرياً وحماية: الصقيع الكلاسيكي، النقش البارز، ملصقات الأنمي، انكسار WebGL2، وشبكة الحماية الكاملة",
+        "تلوين ذكي متعدد التدرجات مع قوالب من 6 ألوان وفرشاة رسم حرة",
+        "تجميع متعدد الطبقات، استخراج الخطوط بنقرة واحدة، وتصدير PNG شفاف عالي الدقة",
+        "حسابات محلية 100% عبر Canvas وWebGL2 دون أي رفع للخادم (iOS وAndroid وملف ويب مستقل)"
+      ]
+    }
+  }
+}

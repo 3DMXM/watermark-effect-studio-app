@@ -1,0 +1,8 @@
+node_modules/
+app-dist/
+src-tauri/target/
+website/node_modules/
+website/dist/
+*.keystore
+src-tauri/gen/android/keystore.properties
+.DS_Store

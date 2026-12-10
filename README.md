@@ -4,11 +4,6 @@
   <b>纯前端免费开源 · 多图层实时水印排版与光学滤镜工作台 · 100% 本地运算不上传 · 单文件离线永久可用</b>
 </p>
 
-<p align="center">
-  <a href="https://anzhe7228.github.io/watermark-effect-studio/">
-    <img src="https://img.shields.io/badge/%F0%9F%9A%80_%E7%82%B9%E5%87%BB%E7%9B%B4%E6%8E%A5%E8%BF%9B%E5%85%A5%E5%9C%A8%E7%BA%BF%E5%B7%A5%E4%BD%9C%E5%8F%B0-%E6%B0%B4%E5%8D%B0%E6%95%88%E6%9E%9C%E5%B7%A5%E4%BD%9C%E5%AE%A4-2ea44f?style=for-the-badge" alt="点击进入水印效果工作室在线版" />
-  </a>
-</p>
 
 ### 👉 在线直达入口（手机 / 平板 / 电脑浏览器即开即用，免下载免注册）：
 - **在线工作台地址**：<https://anzhe7228.github.io/watermark-effect-studio/>

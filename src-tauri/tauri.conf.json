@@ -1,0 +1,42 @@
+{
+    "$schema": "https://schema.tauri.app/config/2",
+    "productName": "WatermarkStudio",
+    "version": "1.0.0",
+    "identifier": "com.gloscai.watermark",
+    "build": {
+        "beforeBuildCommand": "yarn sync:app",
+        "frontendDist": "../app-dist"
+    },
+    "app": {
+        "withGlobalTauri": true,
+        "windows": [
+            {
+                "title": "水印工坊",
+                "width": 1200,
+                "height": 800
+            }
+        ],
+        "security": {
+            "csp": null
+        }
+    },
+    "bundle": {
+        "active": true,
+        "targets": "all",
+        "icon": [
+            "icons/32x32.png",
+            "icons/128x128.png",
+            "icons/128x128@2x.png",
+            "icons/icon.icns",
+            "icons/icon.ico"
+        ],
+        "iOS": {
+            "minimumSystemVersion": "17.0",
+            "bundleVersion": "1"
+        },
+        "android": {
+            "minSdkVersion": 24,
+            "versionCode": 1
+        }
+    }
+}

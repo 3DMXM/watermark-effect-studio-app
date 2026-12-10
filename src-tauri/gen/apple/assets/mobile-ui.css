@@ -1,0 +1,1262 @@
+/* ==========================================================================
+   Watermark Studio Mobile-First UI & Light/Dark Theme System
+   ========================================================================== */
+
+html.mobile-studio-ui {
+  --bg: #0A0D14;
+  --surface: #131826;
+  --surface-2: #1C2336;
+  --surface-3: #252E46;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #EEF2FA;
+  --muted: #8E9BB5;
+  --accent: #6E9EFF;
+  --accent-soft: rgba(110, 158, 255, 0.18);
+  --mint: #3ECFA0;
+  --rose: #F47292;
+  --gold: #F2C068;
+
+  --m-header-bg: rgba(15, 20, 32, 0.86);
+  --m-stage-bg: #080B11;
+  --m-stage-dot: rgba(255, 255, 255, 0.05);
+  --m-checker-a: #1F2430;
+  --m-checker-b: #151922;
+  --m-sheet-shadow: 0 -14px 44px rgba(0, 0, 0, 0.55);
+  --m-card-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
+  --m-grab: rgba(255, 255, 255, 0.24);
+  --m-track: rgba(255, 255, 255, 0.16);
+  --m-pill-active-bg: rgba(110, 158, 255, 0.20);
+  --m-pill-active-text: #DCE8FF;
+  --m-mask-bg: rgba(4, 6, 12, 0.72);
+}
+
+html.mobile-studio-ui.theme-light {
+  --bg: #F3F5FA;
+  --surface: #FFFFFF;
+  --surface-2: #E9EEF7;
+  --surface-3: #DCE4F2;
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text: #111827;
+  --muted: #5A657A;
+  --accent: #2563EB;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --mint: #059669;
+  --rose: #E11D48;
+  --gold: #D97706;
+
+  --m-header-bg: rgba(255, 255, 255, 0.88);
+  --m-stage-bg: #EDF1F7;
+  --m-stage-dot: rgba(15, 23, 42, 0.06);
+  --m-checker-a: #E3E8F2;
+  --m-checker-b: #F7F9FC;
+  --m-sheet-shadow: 0 -12px 36px rgba(15, 23, 42, 0.16);
+  --m-card-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  --m-grab: rgba(15, 23, 42, 0.20);
+  --m-track: rgba(15, 23, 42, 0.14);
+  --m-pill-active-bg: #FFFFFF;
+  --m-pill-active-text: #111827;
+  --m-mask-bg: rgba(15, 23, 42, 0.42);
+}
+
+/* Base Light Theme Overrides across shared UI */
+html.mobile-studio-ui.theme-light body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+html.mobile-studio-ui.theme-light ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+}
+
+html.mobile-studio-ui.theme-light header {
+  background: var(--m-header-bg) !important;
+  border-bottom-color: var(--border) !important;
+  color: var(--text);
+}
+
+html.mobile-studio-ui.theme-light .brand-text strong {
+  color: var(--text);
+}
+
+html.mobile-studio-ui.theme-light .brand-text span {
+  color: var(--mint) !important;
+}
+
+html.mobile-studio-ui.theme-light .preview-stage {
+  background-color: var(--m-stage-bg);
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(37, 99, 235, 0.05), transparent 42%),
+    radial-gradient(circle at 78% 82%, rgba(5, 150, 105, 0.05), transparent 45%),
+    radial-gradient(var(--m-stage-dot) 1px, transparent 1px);
+  border-bottom-color: var(--border);
+}
+
+html.mobile-studio-ui.theme-light .canvas-wrap {
+  background-color: var(--m-checker-b);
+  background-image:
+    linear-gradient(45deg, var(--m-checker-a) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--m-checker-a) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--m-checker-a) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--m-checker-a) 75%);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+html.mobile-studio-ui.theme-light .tool-rail {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html.mobile-studio-ui.theme-light .tool-btn {
+  color: #475569;
+}
+
+html.mobile-studio-ui.theme-light .tool-btn:hover {
+  color: var(--text);
+  background: rgba(15, 23, 42, 0.05);
+}
+
+html.mobile-studio-ui.theme-light .tool-btn.active {
+  color: var(--accent) !important;
+  background: var(--accent-soft);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+html.mobile-studio-ui.theme-light #toolWand {
+  color: #B45309 !important;
+}
+
+html.mobile-studio-ui.theme-light #toolClearLayer {
+  color: #DC2626 !important;
+}
+
+html.mobile-studio-ui.theme-light #btnGuide {
+  color: var(--accent) !important;
+}
+
+html.mobile-studio-ui.theme-light .stage-toolbar {
+  background: rgba(255, 255, 255, 0.94);
+  border-top-color: var(--border);
+}
+
+html.mobile-studio-ui.theme-light .zoom-badge {
+  color: #334155;
+}
+
+html.mobile-studio-ui.theme-light .inspector,
+html.mobile-studio-ui.theme-light .tab-panel {
+  background: var(--bg);
+}
+
+html.mobile-studio-ui.theme-light .tabs {
+  background: var(--surface);
+  border-bottom-color: var(--border);
+}
+
+html.mobile-studio-ui.theme-light .tab-btn {
+  color: var(--muted);
+}
+
+html.mobile-studio-ui.theme-light .tab-btn.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+html.mobile-studio-ui.theme-light .card {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--m-card-shadow);
+}
+
+html.mobile-studio-ui.theme-light .card-title {
+  color: var(--text);
+}
+
+html.mobile-studio-ui.theme-light .card-sub,
+html.mobile-studio-ui.theme-light .field-head {
+  color: var(--muted);
+}
+
+html.mobile-studio-ui.theme-light .field-val {
+  color: var(--accent);
+}
+
+html.mobile-studio-ui.theme-light input[type="text"],
+html.mobile-studio-ui.theme-light input[type="number"],
+html.mobile-studio-ui.theme-light select,
+html.mobile-studio-ui.theme-light textarea {
+  background: #F8FAFC !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text) !important;
+}
+
+html.mobile-studio-ui.theme-light .seg-group {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+html.mobile-studio-ui.theme-light .seg-btn {
+  color: var(--muted);
+}
+
+html.mobile-studio-ui.theme-light .seg-btn.active {
+  background: var(--m-pill-active-bg);
+  color: var(--m-pill-active-text);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+
+html.mobile-studio-ui.theme-light .btn {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: #1E293B;
+}
+
+html.mobile-studio-ui.theme-light .btn:hover {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+}
+
+html.mobile-studio-ui.theme-light .btn-primary {
+  background: linear-gradient(135deg, #2563EB, #3B82F6) !important;
+  border-color: #2563EB !important;
+  color: #FFFFFF !important;
+}
+
+html.mobile-studio-ui.theme-light .btn-mint {
+  background: linear-gradient(135deg, #059669, #10B981) !important;
+  border-color: #059669 !important;
+  color: #FFFFFF !important;
+}
+
+/* Override dark-mode inline pastel colors inside Inspector / Context Bar / Toolbar in Light Theme */
+html.mobile-studio-ui.theme-light #tab-layers .btn[style*="color"],
+html.mobile-studio-ui.theme-light #tab-effect .btn[style*="color"],
+html.mobile-studio-ui.theme-light #tab-export .btn[style*="color"],
+html.mobile-studio-ui.theme-light .context-bar .btn[style*="color"] {
+  color: #1E293B !important;
+  background: var(--surface-2) !important;
+  border-color: var(--border-strong) !important;
+}
+
+html.mobile-studio-ui.theme-light #btnAddBlankLayer,
+html.mobile-studio-ui.theme-light #btnNewFolder,
+html.mobile-studio-ui.theme-light #btnQuickClipMask,
+html.mobile-studio-ui.theme-light #btnQuickFitLayerSize,
+html.mobile-studio-ui.theme-light #btnFitLayerSize,
+html.mobile-studio-ui.theme-light #btnCopyMoveSel {
+  color: #92400E !important;
+  background: rgba(217, 119, 6, 0.11) !important;
+  border-color: rgba(217, 119, 6, 0.28) !important;
+}
+
+html.mobile-studio-ui.theme-light #btnOpenBatchShortcut,
+html.mobile-studio-ui.theme-light #btnMergeDown,
+html.mobile-studio-ui.theme-light #btnQuickBakeEffect,
+html.mobile-studio-ui.theme-light #btnQuickSetAsBg,
+html.mobile-studio-ui.theme-light #btnCutMoveSel,
+html.mobile-studio-ui.theme-light #btnBrushAutoFill,
+html.mobile-studio-ui.theme-light #btnRestoreDraftSide {
+  color: #047857 !important;
+  background: rgba(5, 150, 105, 0.11) !important;
+  border-color: rgba(5, 150, 105, 0.30) !important;
+}
+
+html.mobile-studio-ui.theme-light #btnLayerDel,
+html.mobile-studio-ui.theme-light #btnClearInside,
+html.mobile-studio-ui.theme-light #btnClearCustomFill,
+html.mobile-studio-ui.theme-light #btnDiscardDraftBanner {
+  color: #B91C1C !important;
+  background: rgba(220, 38, 38, 0.09) !important;
+  border-color: rgba(220, 38, 38, 0.24) !important;
+}
+
+html.mobile-studio-ui.theme-light #btnQuickAlphaLock,
+html.mobile-studio-ui.theme-light #btnBrushAlphaLock {
+  color: #6D28D9 !important;
+  background: rgba(124, 58, 237, 0.10) !important;
+  border-color: rgba(124, 58, 237, 0.28) !important;
+}
+
+html.mobile-studio-ui.theme-light #btnQuickAlphaLock.is-on,
+html.mobile-studio-ui.theme-light #btnBrushAlphaLock.is-on {
+  color: #FFFFFF !important;
+  background: #6D28D9 !important;
+  border-color: #6D28D9 !important;
+}
+
+html.mobile-studio-ui.theme-light #btnQuickClipMask.is-on {
+  color: #FFFFFF !important;
+  background: #059669 !important;
+  border-color: #059669 !important;
+}
+
+html.mobile-studio-ui.theme-light #btnQuickCloneBlur,
+html.mobile-studio-ui.theme-light #btnFillLayerAlpha,
+html.mobile-studio-ui.theme-light #btnExportPresetFile,
+html.mobile-studio-ui.theme-light #btnBatchPickBg,
+html.mobile-studio-ui.theme-light #btnMaskFromSel,
+html.mobile-studio-ui.theme-light #btnMobileTogglePanel,
+html.mobile-studio-ui.theme-light #btnStageLockAspect {
+  color: #1D4ED8 !important;
+  background: rgba(37, 99, 235, 0.10) !important;
+  border-color: rgba(37, 99, 235, 0.28) !important;
+}
+
+html.mobile-studio-ui.theme-light #btnBrushQuickBlack {
+  background: #111827 !important;
+  color: #FFFFFF !important;
+  border-color: #111827 !important;
+}
+
+html.mobile-studio-ui.theme-light #btnBrushQuickWhite {
+  background: #FFFFFF !important;
+  color: #111827 !important;
+  border-color: var(--border-strong) !important;
+}
+
+html.mobile-studio-ui.theme-light #draftQuickBar {
+  background: rgba(5, 150, 105, 0.08) !important;
+  border-color: rgba(5, 150, 105, 0.24) !important;
+  color: #047857 !important;
+}
+
+html.mobile-studio-ui.theme-light #quickLayerBlurBox {
+  background: rgba(37, 99, 235, 0.07) !important;
+  border-color: rgba(37, 99, 235, 0.22) !important;
+}
+
+html.mobile-studio-ui.theme-light #quickLayerBlurBox span {
+  color: #1D4ED8 !important;
+}
+
+html.mobile-studio-ui.theme-light #layerFillColorBox {
+  background: rgba(217, 119, 6, 0.08) !important;
+  border-color: rgba(217, 119, 6, 0.24) !important;
+}
+
+html.mobile-studio-ui.theme-light #layerFillColorBox span[style*="color"] {
+  color: #92400E !important;
+}
+
+html.mobile-studio-ui.theme-light #lblLayerQiasiWrap {
+  color: #BE123C !important;
+}
+
+html.mobile-studio-ui.theme-light #boxPastePreset {
+  background: #F1F5F9 !important;
+}
+
+html.mobile-studio-ui.theme-light #gradientExtraBox .card-sub,
+html.mobile-studio-ui.theme-light #tab-layers [style*="color:#ffe"],
+html.mobile-studio-ui.theme-light #tab-layers [style*="color:#ffd"],
+html.mobile-studio-ui.theme-light #tab-effect [style*="color:#ffe"],
+html.mobile-studio-ui.theme-light #tab-effect [style*="color:#f5d"],
+html.mobile-studio-ui.theme-light #tab-effect [style*="color:#a8d"],
+html.mobile-studio-ui.theme-light #tab-effect [style*="color:#96e"],
+html.mobile-studio-ui.theme-light #tab-export [style*="color:#a8d"],
+html.mobile-studio-ui.theme-light #tab-export [style*="color:#96e"] {
+  color: #1E293B !important;
+}
+
+html.mobile-studio-ui.theme-light .layer-item {
+  background: #F8FAFC;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html.mobile-studio-ui.theme-light .layer-item.active {
+  background: rgba(37, 99, 235, 0.09);
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+html.mobile-studio-ui.theme-light .layer-item.is-folder {
+  background: rgba(217, 119, 6, 0.07);
+  border-color: rgba(217, 119, 6, 0.25);
+}
+
+html.mobile-studio-ui.theme-light .layer-item.is-folder.active {
+  background: rgba(217, 119, 6, 0.14);
+  border-color: rgba(217, 119, 6, 0.55);
+}
+
+html.mobile-studio-ui.theme-light .layer-item.is-bg-row {
+  background: rgba(5, 150, 105, 0.07);
+  border-color: rgba(5, 150, 105, 0.24);
+}
+
+html.mobile-studio-ui.theme-light .layer-item.is-bg-row.active {
+  background: rgba(5, 150, 105, 0.14);
+  border-color: rgba(5, 150, 105, 0.55);
+}
+
+html.mobile-studio-ui.theme-light .layer-thumb {
+  background: #EDF1F7;
+  border-color: var(--border);
+}
+
+html.mobile-studio-ui.theme-light .badge {
+  background: rgba(225, 29, 72, 0.10);
+  color: #BE123C;
+  border-color: rgba(225, 29, 72, 0.28);
+}
+
+html.mobile-studio-ui.theme-light .badge-tile,
+html.mobile-studio-ui.theme-light .badge-clip {
+  background: rgba(5, 150, 105, 0.12) !important;
+  color: #047857 !important;
+  border-color: rgba(5, 150, 105, 0.35) !important;
+}
+
+html.mobile-studio-ui.theme-light .badge-mask {
+  background: rgba(37, 99, 235, 0.12) !important;
+  color: #1D4ED8 !important;
+  border-color: rgba(37, 99, 235, 0.32) !important;
+}
+
+html.mobile-studio-ui.theme-light .badge-baked {
+  background: rgba(217, 119, 6, 0.12) !important;
+  color: #92400E !important;
+  border-color: rgba(217, 119, 6, 0.32) !important;
+}
+
+html.mobile-studio-ui.theme-light .badge-alock {
+  background: rgba(124, 58, 237, 0.12) !important;
+  color: #6D28D9 !important;
+  border-color: rgba(124, 58, 237, 0.32) !important;
+}
+
+html.mobile-studio-ui.theme-light .eye-btn {
+  color: #64748B;
+}
+
+html.mobile-studio-ui.theme-light .eye-btn.on {
+  color: var(--accent);
+}
+
+html.mobile-studio-ui.theme-light .cat-pill {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+html.mobile-studio-ui.theme-light .cat-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+html.mobile-studio-ui.theme-light .style-btn {
+  background: #F8FAFC;
+  border-color: var(--border);
+  color: #334155;
+}
+
+html.mobile-studio-ui.theme-light .style-btn.active {
+  background: var(--accent-soft);
+  border-color: rgba(37, 99, 235, 0.45);
+  color: #1D4ED8;
+}
+
+html.mobile-studio-ui.theme-light .palette-chip,
+html.mobile-studio-ui.theme-light .six-palette-chip {
+  background: #F8FAFC;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html.mobile-studio-ui.theme-light .six-palette-head {
+  color: var(--text);
+}
+
+html.mobile-studio-ui.theme-light .bg-tint-chip {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: #1E293B;
+}
+
+html.mobile-studio-ui.theme-light .context-bar {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(37, 99, 235, 0.25) !important;
+  color: var(--text) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14) !important;
+}
+
+html.mobile-studio-ui.theme-light .ctx-close {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: #334155;
+}
+
+html.mobile-studio-ui.theme-light .ctx-num {
+  background: #F8FAFC;
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+html.mobile-studio-ui.theme-light .bg-blur-pop,
+html.mobile-studio-ui.theme-light .export-card,
+html.mobile-studio-ui.theme-light .guide-card {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text);
+}
+
+html.mobile-studio-ui.theme-light .bg-blur-inline {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html.mobile-studio-ui.theme-light .bbp-tint-row span {
+  color: var(--text) !important;
+}
+
+html.mobile-studio-ui.theme-light #updateNoticeMask .guide-body > div {
+  background: var(--surface-2) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+html.mobile-studio-ui.theme-light #updateNoticeMask .guide-body > div > div:first-child {
+  color: var(--accent) !important;
+}
+
+html.mobile-studio-ui.theme-light .bg-blur-pop .bbp-step,
+html.mobile-studio-ui.theme-light .bg-blur-pop .bbp-num-wrap {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+html.mobile-studio-ui.theme-light .bg-blur-pop .bbp-num-wrap input {
+  color: var(--text);
+}
+
+html.mobile-studio-ui.theme-light .bg-blur-pop .bbp-close {
+  background: var(--accent-soft);
+  border-color: rgba(37, 99, 235, 0.35);
+  color: var(--accent);
+}
+
+html.mobile-studio-ui.theme-light .guide-body {
+  color: #334155;
+}
+
+html.mobile-studio-ui.theme-light .guide-body b {
+  color: #0F172A;
+}
+
+html.mobile-studio-ui.theme-light .guide-tip,
+html.mobile-studio-ui.theme-light .export-hint {
+  color: #047857;
+}
+
+html.mobile-studio-ui.theme-light .export-stage {
+  background-color: var(--m-checker-b);
+  background-image:
+    linear-gradient(45deg, var(--m-checker-a) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--m-checker-a) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--m-checker-a) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--m-checker-a) 75%);
+}
+
+html.mobile-studio-ui.theme-light .toast {
+  background: #1E293B;
+  color: #FFFFFF;
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+/* Native Mobile Header Action Buttons (hidden on desktop) */
+.m-brand-icon,
+.m-brand-name,
+.m-header-circle,
+.m-header-export {
+  display: none;
+}
+
+/* Custom Mobile Action Bottom Sheets */
+.m-sheet-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--m-mask-bg);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.m-sheet-mask.show {
+  display: flex;
+}
+
+.m-sheet-card {
+  width: 100%;
+  max-width: 540px;
+  background: var(--surface);
+  border-top: 1px solid var(--border-strong);
+  border-radius: 24px 24px 0 0;
+  padding: 10px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  box-shadow: var(--m-sheet-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--text);
+  animation: mSheetSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mSheetSlideUp {
+  from { transform: translateY(24px); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.m-sheet-grab {
+  width: 40px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--m-grab);
+  margin: 0 auto 4px;
+  flex-shrink: 0;
+}
+
+.m-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 6px;
+}
+
+.m-sheet-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.m-sheet-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.m-sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.m-sheet-row {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.m-sheet-row:active {
+  transform: scale(0.985);
+}
+
+.m-sheet-row.is-primary {
+  background: linear-gradient(135deg, #2563EB, #4F7DF7);
+  border-color: rgba(110, 158, 255, 0.5);
+  color: #FFFFFF;
+}
+
+.m-sheet-row.is-mint {
+  background: linear-gradient(135deg, #059669, #10B981);
+  border-color: rgba(62, 207, 160, 0.45);
+  color: #FFFFFF;
+}
+
+.m-sheet-row-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+html.mobile-studio-ui.theme-light .m-sheet-row:not(.is-primary):not(.is-mint) .m-sheet-row-icon {
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--accent);
+}
+
+.m-sheet-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.m-sheet-row-sub {
+  font-size: 11.5px;
+  font-weight: 400;
+  opacity: 0.78;
+}
+
+/* ==========================================================================
+   MOBILE VIEWPORT REDESIGN (<= 900px)
+   ========================================================================== */
+@media (max-width: 900px) {
+  html.mobile-studio-ui body {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* 1. Native Top Navigation Bar */
+  html.mobile-studio-ui header {
+    height: auto !important;
+    min-height: calc(52px + env(safe-area-inset-top, 0px)) !important;
+    padding: calc(6px + env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px)) !important;
+    background: var(--m-header-bg) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border) !important;
+    gap: 6px !important;
+    position: relative;
+    z-index: 40;
+  }
+
+  html.mobile-studio-ui .brand {
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  html.mobile-studio-ui .brand-logo,
+  html.mobile-studio-ui .brand-text {
+    display: none !important;
+  }
+
+  html.mobile-studio-ui .m-brand-icon {
+    display: block;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+    flex-shrink: 0;
+  }
+
+  html.mobile-studio-ui .m-brand-name {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 359px) {
+    html.mobile-studio-ui .m-brand-name {
+      display: none !important;
+    }
+  }
+
+  html.mobile-studio-ui .header-center {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  html.mobile-studio-ui #bgModeGroup {
+    height: 32px;
+    padding: 2px !important;
+    border-radius: 999px !important;
+    background: var(--surface-2) !important;
+    border: 1px solid var(--border) !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px !important;
+  }
+
+  html.mobile-studio-ui #bgModeGroup .seg-btn {
+    height: 26px;
+    padding: 0 9px !important;
+    border-radius: 999px !important;
+    font-size: 11.5px !important;
+    font-weight: 600;
+    border: none !important;
+    background: transparent;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  html.mobile-studio-ui #bgModeGroup .seg-btn.active {
+    background: var(--m-pill-active-bg) !important;
+    color: var(--m-pill-active-text) !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  html.mobile-studio-ui .header-actions {
+    flex: 0 0 auto;
+    gap: 5px !important;
+    align-items: center;
+  }
+
+  /* Hide verbose desktop header buttons on mobile (kept in DOM for click hooks) */
+  html.mobile-studio-ui #btnOffline,
+  html.mobile-studio-ui #btnOffline2,
+  html.mobile-studio-ui #btnOfflineTopCard,
+  html.mobile-studio-ui #btnInstallPwaTop,
+  html.mobile-studio-ui #btnFullscreen,
+  html.mobile-studio-ui #btnAboutModal,
+  html.mobile-studio-ui #btnExportTransparent,
+  html.mobile-studio-ui #btnExportPNG {
+    display: none !important;
+  }
+
+  html.mobile-studio-ui .m-header-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.12s ease;
+  }
+
+  html.mobile-studio-ui .m-header-circle:active {
+    transform: scale(0.92);
+  }
+
+  html.mobile-studio-ui .m-header-export {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #2563EB, #5B8CFF);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
+    transition: transform 0.12s ease;
+  }
+
+  html.mobile-studio-ui .m-header-export:active {
+    transform: scale(0.94);
+  }
+
+  /* 2. Full-Width 2-Row Workspace + Horizontal Tool Dock */
+  html.mobile-studio-ui .workspace {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: minmax(0, 44%) minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  html.mobile-studio-ui body.mobile-canvas-max .workspace {
+    grid-template-rows: minmax(0, 1fr) calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  html.mobile-studio-ui .preview-stage {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    min-width: 0;
+    min-height: 0;
+    border-bottom: none !important;
+  }
+
+  /* Relocated tool-rail inside preview-stage */
+  html.mobile-studio-ui .preview-stage > aside.tool-rail {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100%;
+    padding: 6px 10px !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    background: var(--surface);
+    border-right: none !important;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  html.mobile-studio-ui .preview-stage > aside.tool-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  html.mobile-studio-ui .preview-stage > aside.tool-rail .tool-btn {
+    flex: 0 0 40px;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 12px !important;
+    font-size: 16px;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+
+  html.mobile-studio-ui .preview-stage > aside.tool-rail .tool-btn:active {
+    transform: scale(0.92);
+  }
+
+  html.mobile-studio-ui .preview-stage > aside.tool-rail .tool-btn.active {
+    background: var(--accent-soft);
+    border-color: rgba(110, 158, 255, 0.48);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.18);
+  }
+
+  html.mobile-studio-ui .preview-stage > aside.tool-rail .tool-sep {
+    flex: 0 0 1px;
+    width: 1px !important;
+    height: 22px !important;
+    margin: 0 2px !important;
+  }
+
+  html.mobile-studio-ui .stage-toolbar {
+    height: 38px !important;
+    padding: 0 10px !important;
+    gap: 6px !important;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  html.mobile-studio-ui .stage-toolbar .btn-sm {
+    min-height: 30px;
+    padding: 3px 9px !important;
+    border-radius: 999px !important;
+    font-size: 11px !important;
+  }
+
+  /* 3. Dynamic .context-bar below header */
+  html.mobile-studio-ui .context-bar {
+    position: fixed !important;
+    top: calc(var(--m-header-bottom, 56px) + 6px) !important;
+    left: max(10px, env(safe-area-inset-left, 0px)) !important;
+    right: max(10px, env(safe-area-inset-right, 0px)) !important;
+    transform: none !important;
+    max-width: none !important;
+    border-radius: 16px !important;
+    padding: 10px !important;
+    gap: 6px !important;
+    background: rgba(19, 24, 38, 0.92) !important;
+    border: 1px solid var(--border-strong) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42) !important;
+    z-index: 45 !important;
+  }
+
+  html.mobile-studio-ui .context-bar .btn,
+  html.mobile-studio-ui .context-bar .seg-btn {
+    min-height: 36px;
+    border-radius: 10px;
+  }
+
+  html.mobile-studio-ui .context-bar .ctx-close {
+    width: 30px;
+    height: 30px;
+    top: 8px;
+    right: 8px;
+  }
+
+  /* 4. Native Bottom-Sheet Inspector */
+  html.mobile-studio-ui aside.inspector {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    border-radius: 22px 22px 0 0;
+    border-top: 1px solid var(--border-strong);
+    box-shadow: var(--m-sheet-shadow);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  html.mobile-studio-ui .row-drag {
+    flex: 0 0 26px !important;
+    height: 26px !important;
+    background: var(--surface) !important;
+    border: none !important;
+    padding-top: 2px;
+  }
+
+  html.mobile-studio-ui .row-drag span {
+    width: 40px !important;
+    height: 4px !important;
+    border-radius: 99px !important;
+    background: var(--m-grab) !important;
+    box-shadow: none !important;
+  }
+
+  html.mobile-studio-ui .safety-banner {
+    display: none !important;
+  }
+
+  html.mobile-studio-ui .tabs {
+    height: 46px;
+    padding: 4px 10px;
+    gap: 6px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  html.mobile-studio-ui body.mobile-canvas-max .inspector .tabs {
+    height: calc(48px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px)) !important;
+    border-bottom: none !important;
+  }
+
+  html.mobile-studio-ui .tab-btn {
+    border-radius: 12px;
+    border-bottom: none !important;
+    padding: 6px 8px !important;
+    font-size: 13px !important;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--muted);
+  }
+
+  html.mobile-studio-ui .tab-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px rgba(110, 158, 255, 0.28);
+  }
+
+  html.mobile-studio-ui.theme-light .tab-btn.active {
+    box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.24);
+  }
+
+  html.mobile-studio-ui .tab-panel {
+    padding: 12px 12px calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 12px !important;
+    background: var(--bg);
+  }
+
+  html.mobile-studio-ui .card {
+    border-radius: 16px !important;
+    padding: 13px !important;
+    gap: 10px !important;
+  }
+
+  html.mobile-studio-ui .tab-panel .btn:not(.btn-sm),
+  html.mobile-studio-ui .export-actions .btn,
+  html.mobile-studio-ui .guide-ok {
+    min-height: 42px;
+    border-radius: 12px;
+  }
+
+  html.mobile-studio-ui .tab-panel .btn-sm {
+    min-height: 36px;
+    border-radius: 10px;
+    padding: 4px 10px;
+  }
+
+  /* Thumb-friendly range sliders */
+  html.mobile-studio-ui input[type="range"] {
+    height: 36px !important;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent !important;
+    touch-action: pan-y;
+    margin: 0;
+  }
+
+  html.mobile-studio-ui input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--m-track);
+  }
+
+  html.mobile-studio-ui input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -8px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+
+  html.mobile-studio-ui input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--m-track);
+  }
+
+  html.mobile-studio-ui input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Swipeable single-row category pills */
+  html.mobile-studio-ui .cat-pills {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px !important;
+    padding: 2px 0;
+  }
+
+  html.mobile-studio-ui .cat-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  html.mobile-studio-ui .cat-pill {
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 0 13px !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Effect Grid */
+  html.mobile-studio-ui .style-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 7px !important;
+    max-height: 210px !important;
+  }
+
+  @media (max-width: 359px) {
+    html.mobile-studio-ui .style-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+  }
+
+  html.mobile-studio-ui .style-btn {
+    min-height: 40px;
+    padding: 6px 6px !important;
+    border-radius: 10px !important;
+    font-size: 11.5px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Layer Items */
+  html.mobile-studio-ui .layer-list {
+    max-height: 210px !important;
+    gap: 7px !important;
+  }
+
+  html.mobile-studio-ui .layer-item {
+    min-height: 46px;
+    padding: 8px 10px !important;
+    border-radius: 12px !important;
+  }
+
+  /* 5. Native Slide-Up Bottom Sheets for Modals */
+  html.mobile-studio-ui .export-mask,
+  html.mobile-studio-ui .guide-mask {
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    background: var(--m-mask-bg) !important;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  html.mobile-studio-ui .export-card,
+  html.mobile-studio-ui .guide-card,
+  html.mobile-studio-ui #batchResultMask .export-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 86dvh !important;
+    border-radius: 24px 24px 0 0 !important;
+    padding: 12px 16px calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: var(--m-sheet-shadow) !important;
+    border-bottom: none !important;
+    animation: mSheetSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.mobile-studio-ui .export-card::before,
+  html.mobile-studio-ui .guide-card::before,
+  html.mobile-studio-ui .bg-blur-pop::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--m-grab);
+    margin: 0 auto 6px;
+    flex-shrink: 0;
+  }
+
+  html.mobile-studio-ui .export-actions .btn,
+  html.mobile-studio-ui .guide-ok,
+  html.mobile-studio-ui #btnUpdateNoticeOk {
+    width: 100%;
+    min-height: 46px !important;
+    border-radius: 12px !important;
+    font-size: 14px !important;
+    flex: 1 1 auto;
+    justify-content: center;
+    align-self: stretch !important;
+  }
+
+  html.mobile-studio-ui .bg-blur-pop {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 24px 24px 0 0 !important;
+    padding: 12px 16px calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: var(--m-sheet-shadow) !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+  }
+
+  html.mobile-studio-ui .bg-blur-pop::before {
+    flex: 1 1 100%;
+    max-width: 40px;
+    margin: 0 calc(50% - 20px) 4px;
+  }
+}
