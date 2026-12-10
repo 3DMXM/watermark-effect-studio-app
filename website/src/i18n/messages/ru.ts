@@ -190,7 +190,7 @@ export const ru: SiteTranslations = {
     cards: [
       {
         id: "ios",
-        badge: "iOS 13.0+",
+        badge: "iOS 17.0+",
         title: "Приложение для iPhone и iPad",
         subtitle: "Нативный контейнер Tauri v2 с поддержкой Dynamic Island и безопасных зон",
         meta: "Bundle ID: com.gloscai.watermark",
@@ -294,7 +294,7 @@ export const ru: SiteTranslations = {
         id: "mobile",
         question: "Какие разрешения запрашивают приложения для iOS и Android?",
         answer:
-          "Только доступ к фотографиям и файлам при импорте или сохранении изображений (iOS 13.0+ и Android 7.0+). Геолокация и контакты не запрашиваются.",
+          "Только доступ к фотографиям и файлам при импорте или сохранении изображений (iOS 17.0+ и Android 7.0+). Геолокация и контакты не запрашиваются.",
       },
       {
         id: "license",

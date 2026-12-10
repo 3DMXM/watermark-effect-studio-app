@@ -961,8 +961,8 @@ html.mobile-studio-ui.theme-light .m-sheet-row:not(.is-primary):not(.is-mint) .m
 
   /* 3. Dynamic .context-bar below header */
   html.mobile-studio-ui .context-bar {
-    position: fixed !important;
-    top: calc(var(--m-header-bottom, 56px) + 6px) !important;
+    position: absolute !important;
+    top: 8px !important;
     left: max(10px, env(safe-area-inset-left, 0px)) !important;
     right: max(10px, env(safe-area-inset-right, 0px)) !important;
     transform: none !important;

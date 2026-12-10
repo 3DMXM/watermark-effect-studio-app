@@ -45,7 +45,7 @@ function buildJsonLd(meta) {
       name: meta.appName,
       alternateName: "Watermark Effect Studio",
       applicationCategory: "MultimediaApplication",
-      operatingSystem: "iOS 13.0+, Android 7.0+, Web",
+      operatingSystem: "iOS 17.0+, Android 7.0+, Web",
       identifier: APP_ID,
       url: canonicalUrl,
       downloadUrl: `${REPO_URL}/releases`,

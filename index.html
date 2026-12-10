@@ -12911,6 +12911,7 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
         if (isMobileDevice) {
           const { rs } = getRenderDim();
           overlayCtx.save();
+          overlayCtx.setTransform(1, 0, 0, 1, 0, 0);
           overlayCtx.fillStyle = "rgba(255, 110, 140, 0.45)";
           overlayCtx.beginPath();
           overlayCtx.arc(pt.x * rs, pt.y * rs, (state.eraser.size / 2) * rs, 0, Math.PI * 2);
@@ -12950,6 +12951,7 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
         if (isMobileDevice) {
           const { rs } = getRenderDim();
           overlayCtx.save();
+          overlayCtx.setTransform(1, 0, 0, 1, 0, 0);
           overlayCtx.fillStyle = state.brush.color || "#000000";
           overlayCtx.globalAlpha = Math.max(0.2, (state.brush.opacity ?? 100) / 100);
           overlayCtx.beginPath();
@@ -13156,6 +13158,7 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
           // 60fps lightweight eraser stroke preview on overlayCanvas; full effect re-renders smoothly on finger lift!
           const { rs } = getRenderDim();
           overlayCtx.save();
+          overlayCtx.setTransform(1, 0, 0, 1, 0, 0);
           overlayCtx.strokeStyle = "rgba(255, 110, 140, 0.45)";
           overlayCtx.lineWidth = Math.max(2, state.eraser.size * rs);
           overlayCtx.lineCap = "round";
@@ -13182,6 +13185,7 @@ if(r<.001){gl_FragColor=texture2D(source,uv);return;}vec4 sum=vec4(0);float tota
         if (isMobileDevice) {
           const { rs } = getRenderDim();
           overlayCtx.save();
+          overlayCtx.setTransform(1, 0, 0, 1, 0, 0);
           overlayCtx.strokeStyle = state.brush.color || "#000000";
           overlayCtx.globalAlpha = Math.max(0.2, (state.brush.opacity ?? 100) / 100);
           overlayCtx.lineWidth = Math.max(2, state.brush.size * rs);

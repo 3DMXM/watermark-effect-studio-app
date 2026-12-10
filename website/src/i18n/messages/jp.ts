@@ -190,7 +190,7 @@ export const jp: SiteTranslations = {
     cards: [
       {
         id: "ios",
-        badge: "iOS 13.0+",
+        badge: "iOS 17.0+",
         title: "iPhone・iPad アプリ",
         subtitle: "Tauri v2 ネイティブ構成 · Dynamic Island やセーフエリア対応",
         meta: "Bundle ID: com.gloscai.watermark",
@@ -294,7 +294,7 @@ export const jp: SiteTranslations = {
         id: "mobile",
         question: "iOS / Android アプリではどのような権限が必要ですか？",
         answer:
-          "画像を読み込む際と保存する際の写真・ファイルアクセス権限のみです（iOS 13.0+ / Android 7.0+）。位置情報や連絡先などの権限は要求しません。",
+          "画像を読み込む際と保存する際の写真・ファイルアクセス権限のみです（iOS 17.0+ / Android 7.0+）。位置情報や連絡先などの権限は要求しません。",
       },
       {
         id: "license",

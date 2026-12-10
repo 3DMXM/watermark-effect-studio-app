@@ -2,7 +2,7 @@ name: watermark-studio
 options:
   bundleIdPrefix: com.gloscai.watermark
   deploymentTarget:
-    iOS: 13.0
+    iOS: 17.0
 fileGroups: [../../src]
 configs:
   debug: debug

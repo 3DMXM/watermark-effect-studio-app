@@ -190,7 +190,7 @@ export const fr: SiteTranslations = {
     cards: [
       {
         id: "ios",
-        badge: "iOS 13.0+",
+        badge: "iOS 17.0+",
         title: "Application iPhone & iPad",
         subtitle: "Enveloppe native Tauri v2 optimisée pour les zones sûres iOS",
         meta: "Bundle ID : com.gloscai.watermark",
@@ -294,7 +294,7 @@ export const fr: SiteTranslations = {
         id: "mobile",
         question: "Quelles autorisations demandent les versions iOS et Android ?",
         answer:
-          "Uniquement l'accès aux photos ou fichiers lorsque vous importez ou enregistrez une image (iOS 13.0+ et Android 7.0+). Aucune géolocalisation ni accès aux contacts.",
+          "Uniquement l'accès aux photos ou fichiers lorsque vous importez ou enregistrez une image (iOS 17.0+ et Android 7.0+). Aucune géolocalisation ni accès aux contacts.",
       },
       {
         id: "license",
