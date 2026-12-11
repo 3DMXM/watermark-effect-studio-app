@@ -31,6 +31,7 @@
             "icons/icon.ico"
         ],
         "iOS": {
+            "developmentTeam": "SX9SSB25J4",
             "minimumSystemVersion": "17.0",
             "bundleVersion": "1"
         },

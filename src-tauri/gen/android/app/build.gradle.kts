@@ -1,3 +1,4 @@
+import java.io.File
 import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -14,6 +15,45 @@ val tauriProperties = Properties().apply {
     }
 }
 
+val keystoreProperties = Properties().apply {
+    val propFile = rootProject.file("keystore.properties")
+    if (propFile.exists()) {
+        propFile.inputStream().use { load(it) }
+    }
+}
+
+fun resolveSigningValue(propKeys: List<String>, envKeys: List<String>): String? {
+    for (key in propKeys) {
+        val v = keystoreProperties.getProperty(key)?.trim()
+        if (!v.isNullOrEmpty()) return v
+    }
+    for (key in envKeys) {
+        val v = System.getenv(key)?.trim()
+        if (!v.isNullOrEmpty()) return v
+    }
+    return null
+}
+
+val releaseStorePath = resolveSigningValue(listOf("storeFile"), listOf("ANDROID_KEYSTORE_PATH"))
+val releaseKeyAlias = resolveSigningValue(listOf("keyAlias"), listOf("ANDROID_KEY_ALIAS"))
+val releaseStorePassword = resolveSigningValue(
+    listOf("storePassword", "password"),
+    listOf("ANDROID_STORE_PASSWORD", "ANDROID_KEY_PASSWORD")
+)
+val releaseKeyPassword = resolveSigningValue(
+    listOf("keyPassword", "password"),
+    listOf("ANDROID_KEY_PASSWORD", "ANDROID_STORE_PASSWORD")
+)
+val releaseKeystoreFile: File? = releaseStorePath?.let { raw ->
+    val candidate = File(raw)
+    if (candidate.isAbsolute) candidate else rootProject.file(raw)
+}
+val hasReleaseSigning = releaseKeystoreFile != null &&
+    releaseKeystoreFile.exists() &&
+    !releaseKeyAlias.isNullOrEmpty() &&
+    !releaseStorePassword.isNullOrEmpty() &&
+    !releaseKeyPassword.isNullOrEmpty()
+
 android {
     compileSdk = 37
     namespace = "com.gloscai.watermark"
@@ -24,6 +64,16 @@ android {
         targetSdk = 37
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
         versionName = tauriProperties.getProperty("tauri.android.versionName", "1.0")
+    }
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+                storeFile = releaseKeystoreFile
+                storePassword = releaseStorePassword
+            }
+        }
     }
     buildTypes {
         getByName("debug") {
@@ -39,6 +89,9 @@ android {
             }
         }
         getByName("release") {
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             optimization {
                enable = true
             }

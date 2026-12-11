@@ -1,0 +1,145 @@
+{
+  "effectiveDate": "2026-12-10",
+  "developer": "Shanghai Glosc Technology Co., Ltd (Glosc AI)",
+  "contactUrl": "https://github.com/anzhe7228/watermark-effect-studio/issues",
+  "zh": {
+    "labels": {
+      "privacyPolicy": "隐私政策",
+      "support": "技术支持",
+      "backHome": "返回首页",
+      "effectiveDateLabel": "生效日期",
+      "appIdLabel": "应用标识符",
+      "developerLabel": "开发者",
+      "openWebStudio": "打开网页版工作台",
+      "openGithub": "前往 GitHub 反馈问题"
+    },
+    "privacy": {
+      "badge": "隐私与数据安全声明",
+      "title": "隐私政策 — 水印工坊",
+      "metaTitle": "隐私政策 — 水印工坊 (Watermark Effect Studio)",
+      "description": "水印工坊（com.gloscai.watermark）纯本地离线图像处理隐私政策：零账号体系、零数据收集、零广告与追踪 SDK，所有图片仅在设备本地内存中处理。",
+      "intro": "水印工坊（Watermark Effect Studio，包名 / Bundle ID：com.gloscai.watermark）由个人开源贡献与 Shanghai Glosc Technology Co., Ltd（Glosc AI）共同维护发布。我们坚持“100% 本地运算、零数据收集”原则，任何情况下都不会收集、上传、出售或共享您的个人数据或图片内容。",
+      "sections": [
+        {
+          "heading": "1. 我们不收集任何个人数据",
+          "body": "本应用无需注册登录，不收集姓名、邮箱、手机号、设备广告标识符（IDFA / GAID）、位置信息、IP 地址或使用行为遥测数据。应用内不包含任何第三方统计分析 SDK、广告 SDK 或追踪组件。"
+        },
+        {
+          "heading": "2. 本地图像处理与草稿缓存",
+          "body": "您在应用内导入的底图、水印素材、字体或画笔涂抹操作，均 100% 在您设备本地的浏览器内核 / Canvas / WebGL2 内存中运算完成，绝不会上传至任何远程服务器。为防止意外退出丢失编辑进度，应用仅在设备本地存储（IndexedDB / localStorage）中保存您的编辑草稿与主题偏好，您可随时在应用内重置或通过系统清除应用数据彻底删除。"
+        },
+        {
+          "heading": "3. 设备权限说明",
+          "body": "应用仅在您主动触发对应功能时向系统请求最小必要权限：（1）相册 / 文件选择器：仅用于读取您手动挑选的底图或水印素材；（2）相机（如您主动调用拍照导入）：仅用于现场拍摄图片进入本地画布处理；（3）本地文件导出 / 相册写入：仅用于将您确认导出的高清 PNG 成品保存至设备「文件」或「下载」目录。"
+        },
+        {
+          "heading": "4. 儿童隐私保护",
+          "body": "本应用不针对儿童进行任何数据收集，且完全离线运行，不涉及账户系统、社交聊天或在线支付功能，符合全球儿童在线隐私保护规范（COPPA / GDPR-K）。"
+        },
+        {
+          "heading": "5. 开源透明与政策更新",
+          "body": "本项目核心代码以 MIT 开源协议公开在 GitHub，任何人均可审计其完全本地化的运行逻辑。若未来版本因新增功能需要调整权限或隐私声明，我们将在应用更新及本页面同步公布最新生效日期。"
+        },
+        {
+          "heading": "6. 联系我们",
+          "body": "如对本隐私政策或数据安全有任何疑问，欢迎通过官方 GitHub Issues 页面联系我们，我们会在收到反馈后尽快回复处理。"
+        }
+      ]
+    },
+    "support": {
+      "badge": "帮助与支持",
+      "title": "技术支持 — 水印工坊",
+      "metaTitle": "技术支持 — 水印工坊 (Watermark Effect Studio)",
+      "description": "水印工坊（com.gloscai.watermark）iOS、Android 与网页版使用帮助、导出文件查找路径及问题反馈渠道。",
+      "intro": "感谢使用水印工坊（Watermark Effect Studio）。由于本应用采用纯本地离线架构运行，绝大多数操作无需联网即可秒开使用。如果您在使用或导出过程中遇到问题，可参考以下常见指引或通过 GitHub 联系我们。",
+      "sections": [
+        {
+          "heading": "1. 导出的 PNG 图片保存在哪里？",
+          "body": "在 iOS 版中，点击右上角「导出」后，图片默认保存至设备「文件 App -> 我的 iPhone / iPad -> 水印工坊（Documents）」目录，您也可以在导出预览弹窗中直接长按或分享保存至系统相册；在 Android 版中，导出成品默认保存至系统「下载（Downloads）」或「图片（Pictures）」目录。"
+        },
+        {
+          "heading": "2. 处理高分辨率大图时闪退或卡顿怎么办？",
+          "body": "高像素底图搭配 WebGL2 折光/冰霜双层渲染会消耗较多显存。建议在「画布与导出」标签页合理控制画布分辨率，避免同时开启过多未合并的实时高消耗图层；应用内置本地 IndexedDB 自动快照，重开应用后可通过顶部「恢复草稿」找回最近编辑状态。"
+        },
+        {
+          "heading": "3. 完全离线与单文件使用",
+          "body": "iOS 与 Android 原生客户端已将核心引擎全部打包进本地安装包，飞行模式下亦可完整使用全部 99 款滤镜与多图层编辑功能。您也可以从 GitHub 仓库下载单文件版 index.html 在任意电脑或平板浏览器中离线打开。"
+        },
+        {
+          "heading": "4. 问题反馈与功能建议",
+          "body": "如果您发现渲染异常、特定机型兼容问题或希望新增光学水印滤镜，请在 GitHub Issues 提交问题并附上您的设备型号、系统版本和复现步骤。"
+        }
+      ]
+    }
+  },
+  "en": {
+    "labels": {
+      "privacyPolicy": "Privacy Policy",
+      "support": "Support",
+      "backHome": "Back to Home",
+      "effectiveDateLabel": "Effective Date",
+      "appIdLabel": "Application ID",
+      "developerLabel": "Developer",
+      "openWebStudio": "Launch Web Studio",
+      "openGithub": "Report an Issue on GitHub"
+    },
+    "privacy": {
+      "badge": "Privacy & Data Safety",
+      "title": "Privacy Policy — Watermark Effect Studio",
+      "metaTitle": "Privacy Policy — Watermark Effect Studio",
+      "description": "Privacy Policy for Watermark Effect Studio (com.gloscai.watermark): 100% on-device offline processing, zero data collection, zero analytics or ad SDKs.",
+      "intro": "Watermark Effect Studio (Application / Bundle ID: com.gloscai.watermark) is published by Shanghai Glosc Technology Co., Ltd (Glosc AI) as a free, open-source, offline-first utility. We strictly adhere to a zero-data-collection architecture: we never collect, transmit, sell, or share your personal information or images.",
+      "sections": [
+        {
+          "heading": "1. Zero Personal Data Collection",
+          "body": "This app requires no account or sign-in. It does not collect names, email addresses, phone numbers, advertising IDs (IDFA / GAID), precise or coarse location, IP addresses, or usage telemetry. There are no third-party analytics, crash-reporting trackers, or advertising SDKs bundled in the app."
+        },
+        {
+          "heading": "2. 100% On-Device Image Processing & Draft Storage",
+          "body": "All base photos, watermark overlays, brush strokes, and WebGL2 / Canvas filter computations execute exclusively in your device's local memory and never leave your device. To prevent accidental data loss, editing drafts and UI theme preferences are stored strictly locally (via IndexedDB and localStorage) and can be cleared at any time."
+        },
+        {
+          "heading": "3. Device Permissions Transparency",
+          "body": "Permissions are requested only when you explicitly invoke the corresponding feature: (1) Photo Library / System File Picker — solely to load images you select into the local editor; (2) Camera — solely if you choose to capture a photo directly into the workspace; (3) Local Storage / Photo Save — solely to export your finished PNG files to your device's Files, Downloads, or Photos."
+        },
+        {
+          "heading": "4. Children's Privacy",
+          "body": "Because Watermark Effect Studio operates completely offline and collects zero personal data from any user, it complies with global children's privacy standards including COPPA and GDPR-K."
+        },
+        {
+          "heading": "5. Open-Source Transparency & Policy Updates",
+          "body": "The core application is open source under the MIT License on GitHub so anyone can independently audit its offline behavior. Any future updates to this Privacy Policy will be reflected on this page with an updated effective date."
+        },
+        {
+          "heading": "6. Contact Us",
+          "body": "If you have any questions about this Privacy Policy or data safety practices, please open an issue via our official GitHub repository."
+        }
+      ]
+    },
+    "support": {
+      "badge": "Help & Support",
+      "title": "Support — Watermark Effect Studio",
+      "metaTitle": "Support — Watermark Effect Studio",
+      "description": "Help, export file locations, troubleshooting tips, and issue reporting for Watermark Effect Studio on iOS, Android, and Web.",
+      "intro": "Thank you for using Watermark Effect Studio. Everything runs locally on your device without requiring an internet connection. Below are answers to common questions and ways to reach us.",
+      "sections": [
+        {
+          "heading": "1. Where are exported PNG images saved?",
+          "body": "On iOS, exported files are saved to the Files app under On My iPhone / iPad -> WatermarkStudio (Documents), or you can share/save from the export preview directly to Photos. On Android, exported images are saved to your device's Downloads or Pictures folder."
+        },
+        {
+          "heading": "2. Tips for large high-resolution images",
+          "body": "Real-time WebGL2 refraction and multi-layer frost effects use GPU memory proportional to canvas resolution. If your device has limited RAM, keep canvas dimensions balanced in the Canvas & Export tab. The app automatically saves local recovery snapshots in IndexedDB so you can restore recent layers after restarting."
+        },
+        {
+          "heading": "3. Offline & Single-File Usage",
+          "body": "All 99 optical filters, preset palettes, and multi-layer editing tools are bundled directly inside the iOS and Android apps and work in Airplane Mode. You can also download the standalone index.html from GitHub for offline desktop or tablet browser use."
+        },
+        {
+          "heading": "4. Bug Reports & Feature Requests",
+          "body": "If you encounter rendering issues, device-specific bugs, or have suggestions for new optical effects, please open a ticket on GitHub Issues with your device model, OS version, and steps to reproduce."
+        }
+      ]
+    }
+  }
+}

@@ -4,5 +4,12 @@ src-tauri/target/
 website/node_modules/
 website/dist/
 *.keystore
+*.jks
+*.p12
+*.p8
+*.mobileprovision
+*.ipa
+*.aab
+*.apk
 src-tauri/gen/android/keystore.properties
 .DS_Store

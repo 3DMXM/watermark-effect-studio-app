@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "sync:app": "node scripts/sync-web-dist.mjs",
-    "icons:tauri": "yarn tauri icon assets/app-icon.png --ios-color \"#101524\"",
+    "icons:tauri": "yarn tauri icon assets/app-icon.png --ios-color \"#101524\" && python3 scripts/generate-icons.py",
+    "assets:store": "python3 scripts/generate-icons.py",
     "tauri": "tauri",
     "tauri:ios:init": "bash scripts/tauri-ios.sh init",
     "tauri:ios:dev": "bash scripts/tauri-ios.sh dev",
@@ -12,6 +13,10 @@
     "tauri:android:init": "bash scripts/tauri-android.sh init",
     "tauri:android:dev": "bash scripts/tauri-android.sh dev",
     "tauri:android:build": "bash scripts/tauri-android.sh build",
+    "android:keystore": "bash scripts/android-gen-keystore.sh",
+    "release:android": "bash scripts/release-android.sh",
+    "release:ios": "bash scripts/release-ios.sh",
+    "check:store": "bash scripts/check-store-readiness.sh",
     "website:dev": "yarn --cwd website dev",
     "website:build": "yarn --cwd website build"
   },

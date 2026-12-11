@@ -1,0 +1,5 @@
+CFBundleDisplayName = "Watermark Studio";
+CFBundleName = "Watermark Studio";
+NSPhotoLibraryUsageDescription = "Watermark Studio accesses your photo library so you can select base images and watermark assets. All processing stays 100% on-device.";
+NSPhotoLibraryAddUsageDescription = "Watermark Studio requests permission to save your exported watermarked images to your photo library.";
+NSCameraUsageDescription = "Watermark Studio accesses the camera so you can capture photos and apply local watermark and optical filters.";

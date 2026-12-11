@@ -1,0 +1,5 @@
+CFBundleDisplayName = "水印工坊";
+CFBundleName = "水印工坊";
+NSPhotoLibraryUsageDescription = "水印工坊需要访问您的相册以选择底图和水印素材图片，所有处理均在本地完成。";
+NSPhotoLibraryAddUsageDescription = "水印工坊需要保存权限，以便将您导出的水印成品图片保存到相册。";
+NSCameraUsageDescription = "水印工坊需要访问相机，以便拍摄图片并直接在本地进行水印与光学滤镜处理。";

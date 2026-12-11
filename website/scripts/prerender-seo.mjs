@@ -6,8 +6,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const distDir = path.join(rootDir, "dist");
 const seoDataPath = path.join(rootDir, "src", "i18n", "seo-data.json");
+const legalDataPath = path.join(rootDir, "src", "i18n", "legal-data.json");
 
 const seoData = JSON.parse(fs.readFileSync(seoDataPath, "utf-8"));
+const legalData = JSON.parse(fs.readFileSync(legalDataPath, "utf-8"));
 const templateHtml = fs.readFileSync(path.join(distDir, "index.html"), "utf-8");
 
 const SITE_URL = (process.env.SITE_URL || seoData.siteUrl).replace(/\/+$/, "");
@@ -25,13 +27,13 @@ function escapeHtml(str) {
     .replaceAll('"', "&quot;");
 }
 
-function buildHreflangLinks() {
+function buildHreflangLinks(subPath = "/") {
   const lines = LOCALE_CODES.map((code) => {
     const m = LOCALES[code];
-    return `    <link rel="alternate" hreflang="${escapeHtml(m.hreflang)}" href="${SITE_URL}/${code}/" />`;
+    return `    <link rel="alternate" hreflang="${escapeHtml(m.hreflang)}" href="${SITE_URL}/${code}${subPath}" />`;
   });
   lines.push(
-    `    <link rel="alternate" hreflang="x-default" href="${SITE_URL}/en/" />`
+    `    <link rel="alternate" hreflang="x-default" href="${SITE_URL}/en${subPath}" />`
   );
   return lines.join("\n");
 }
@@ -106,11 +108,38 @@ ${featureItems}
     </noscript>`;
 }
 
-function renderLocaleHtml(meta) {
-  const canonicalUrl = `${SITE_URL}/${meta.code}/`;
-  const hreflangBlock = buildHreflangLinks();
-  const jsonLd = buildJsonLd(meta);
-  const noscriptBlock = buildNoscript(meta);
+function buildLegalNoscript(meta, pageKind) {
+  const bundle = meta.code === "zh" ? legalData.zh : legalData.en;
+  const doc = pageKind === "privacy" ? bundle.privacy : bundle.support;
+  const sectionHtml = doc.sections
+    .map(
+      (sec) => `        <section style="margin-top:1.25rem">
+          <h2>${escapeHtml(sec.heading)}</h2>
+          <p>${escapeHtml(sec.body)}</p>
+        </section>`
+    )
+    .join("\n");
+
+  return `    <noscript>
+      <main style="max-width:780px;margin:2rem auto;padding:1.5rem;font-family:system-ui,sans-serif;line-height:1.65">
+        <h1>${escapeHtml(doc.title)}</h1>
+        <p><strong>${escapeHtml(bundle.labels.appIdLabel)}:</strong> ${escapeHtml(APP_ID)} | <strong>${escapeHtml(bundle.labels.developerLabel)}:</strong> ${escapeHtml(legalData.developer)} | <strong>${escapeHtml(bundle.labels.effectiveDateLabel)}:</strong> ${escapeHtml(legalData.effectiveDate)}</p>
+        <p>${escapeHtml(doc.intro)}</p>
+${sectionHtml}
+        <p style="margin-top:1.5rem">
+          <a href="/${escapeHtml(meta.code)}/">${escapeHtml(bundle.labels.backHome)}</a> |
+          <a href="${escapeHtml(legalData.contactUrl)}">GitHub Issues</a>
+        </p>
+      </main>
+    </noscript>`;
+}
+
+function renderHtmlPage({ meta, subPath, title, description, noscriptBlock, includeJsonLd }) {
+  const canonicalUrl = `${SITE_URL}/${meta.code}${subPath}`;
+  const hreflangBlock = buildHreflangLinks(subPath);
+  const jsonLdTag = includeJsonLd
+    ? `\n    <script type="application/ld+json">${buildJsonLd(meta)}</script>`
+    : "";
 
   let html = templateHtml;
 
@@ -130,22 +159,21 @@ function renderLocaleHtml(meta) {
     .replace(/<link\s+rel="canonical"[\s\S]*?\/>\s*/gi, "")
     .replace(/<link\s+rel="alternate"[\s\S]*?\/>\s*/gi, "");
 
-  const headInject = `    <title>${escapeHtml(meta.title)}</title>
-    <meta name="description" content="${escapeHtml(meta.description)}" />
+  const headInject = `    <title>${escapeHtml(title)}</title>
+    <meta name="description" content="${escapeHtml(description)}" />
     <meta name="keywords" content="${escapeHtml(meta.keywords)}" />
     <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
 ${hreflangBlock}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="${escapeHtml(meta.htmlLang.replace("-", "_"))}" />
     <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
-    <meta property="og:title" content="${escapeHtml(meta.title)}" />
-    <meta property="og:description" content="${escapeHtml(meta.description)}" />
+    <meta property="og:title" content="${escapeHtml(title)}" />
+    <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:image" content="/og-cover.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${escapeHtml(meta.title)}" />
-    <meta name="twitter:description" content="${escapeHtml(meta.description)}" />
-    <meta name="twitter:image" content="/og-cover.png" />
-    <script type="application/ld+json">${jsonLd}</script>
+    <meta name="twitter:title" content="${escapeHtml(title)}" />
+    <meta name="twitter:description" content="${escapeHtml(description)}" />
+    <meta name="twitter:image" content="/og-cover.png" />${jsonLdTag}
 `;
 
   html = html.replace(/<\/head>/i, `${headInject}  </head>`);
@@ -154,17 +182,48 @@ ${hreflangBlock}
   return html;
 }
 
-// 1. Prerender all 10 locale entry pages: dist/<lang>/index.html
+// 1. Prerender all 10 locale entry pages + /privacy/ + /support/
 for (const code of LOCALE_CODES) {
   const meta = LOCALES[code];
+  const bundle = code === "zh" ? legalData.zh : legalData.en;
+
   const outDir = path.join(distDir, code);
   fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, "index.html"), renderLocaleHtml(meta), "utf-8");
+  fs.writeFileSync(
+    path.join(outDir, "index.html"),
+    renderHtmlPage({
+      meta,
+      subPath: "/",
+      title: meta.title,
+      description: meta.description,
+      noscriptBlock: buildNoscript(meta),
+      includeJsonLd: true,
+    }),
+    "utf-8"
+  );
+
+  for (const kind of ["privacy", "support"]) {
+    const doc = kind === "privacy" ? bundle.privacy : bundle.support;
+    const subDir = path.join(outDir, kind);
+    fs.mkdirSync(subDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(subDir, "index.html"),
+      renderHtmlPage({
+        meta,
+        subPath: `/${kind}/`,
+        title: doc.metaTitle,
+        description: doc.description,
+        noscriptBlock: buildLegalNoscript(meta, kind),
+        includeJsonLd: false,
+      }),
+      "utf-8"
+    );
+  }
 }
 
 // 2. Enhance root dist/index.html with hreflang alternates for crawlers hitting /
 {
-  const hreflangBlock = buildHreflangLinks();
+  const hreflangBlock = buildHreflangLinks("/");
   let rootHtml = templateHtml.replace(
     /<link\s+rel="alternate"[\s\S]*?\/>\s*/gi,
     ""
@@ -192,26 +251,38 @@ Sitemap: ${SITE_URL}/sitemap.xml
   fs.writeFileSync(path.join(distDir, "robots.txt"), robots, "utf-8");
 }
 
-// 5. Generate dist/sitemap.xml with xhtml:link alternates across all 10 locales
+// 5. Generate dist/sitemap.xml with xhtml:link alternates across all 10 locales and subpages
 {
   const today = new Date().toISOString().slice(0, 10);
-  const alternates = LOCALE_CODES.map((code) => {
-    const m = LOCALES[code];
-    return `    <xhtml:link rel="alternate" hreflang="${escapeHtml(m.hreflang)}" href="${SITE_URL}/${code}/" />`;
-  }).concat([
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/en/" />`,
-  ]).join("\n");
+  const subPages = [
+    { subPath: "/", changefreq: "weekly", basePriority: "1.0", secondaryPriority: "0.9" },
+    { subPath: "/privacy/", changefreq: "monthly", basePriority: "0.6", secondaryPriority: "0.5" },
+    { subPath: "/support/", changefreq: "monthly", basePriority: "0.6", secondaryPriority: "0.5" },
+  ];
 
-  const urlEntries = LOCALE_CODES.map((code) => {
-    const priority = code === "zh" || code === "en" ? "1.0" : "0.9";
-    return `  <url>
-    <loc>${SITE_URL}/${code}/</loc>
+  const urlEntries = subPages
+    .flatMap(({ subPath, changefreq, basePriority, secondaryPriority }) => {
+      const alternates = LOCALE_CODES.map((code) => {
+        const m = LOCALES[code];
+        return `    <xhtml:link rel="alternate" hreflang="${escapeHtml(m.hreflang)}" href="${SITE_URL}/${code}${subPath}" />`;
+      })
+        .concat([
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/en${subPath}" />`,
+        ])
+        .join("\n");
+
+      return LOCALE_CODES.map((code) => {
+        const priority = code === "zh" || code === "en" ? basePriority : secondaryPriority;
+        return `  <url>
+    <loc>${SITE_URL}/${code}${subPath}</loc>
     <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
 ${alternates}
   </url>`;
-  }).join("\n");
+      });
+    })
+    .join("\n");
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset
@@ -225,5 +296,5 @@ ${urlEntries}
 }
 
 console.log(
-  `[prerender-seo] Generated ${LOCALE_CODES.length} locale HTML pages, 404.html, robots.txt, and sitemap.xml in ${distDir}`
+  `[prerender-seo] Generated ${LOCALE_CODES.length} locale home/privacy/support HTML pages, 404.html, robots.txt, and sitemap.xml in ${distDir}`
 );

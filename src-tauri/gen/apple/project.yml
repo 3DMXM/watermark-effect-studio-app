@@ -1,6 +1,11 @@
 name: watermark-studio
 options:
   bundleIdPrefix: com.gloscai.watermark
+  developmentLanguage: en
+  knownRegions:
+    - en
+    - zh-Hans
+    - Base
   deploymentTarget:
     iOS: 17.0
 fileGroups: [../../src]
@@ -12,6 +17,8 @@ settingGroups:
     base:
       PRODUCT_NAME: WatermarkStudio
       PRODUCT_BUNDLE_IDENTIFIER: com.gloscai.watermark
+      DEVELOPMENT_TEAM: SX9SSB25J4
+      CODE_SIGN_STYLE: Automatic
 targetTemplates:
   app:
     type: application

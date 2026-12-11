@@ -14,9 +14,17 @@ DERIVED_ICONS = [
     (ROOT / "website" / "public" / "apple-touch-icon.png", 180),
     (ROOT / "website" / "public" / "icon-192.png", 192),
     (ROOT / "website" / "public" / "icon-512.png", 512),
+    (ROOT / "store-assets" / "app-store" / "icon-1024.png", 1024),
+    (ROOT / "store-assets" / "google-play" / "icon-512.png", 512),
 ]
 
+IOS_APPICON_DIR = (
+    ROOT / "src-tauri" / "gen" / "apple" / "Assets.xcassets" / "AppIcon.appiconset"
+)
 OG_COVER_PATH = ROOT / "website" / "public" / "og-cover.png"
+PLAY_FEATURE_GRAPHIC_PATH = (
+    ROOT / "store-assets" / "google-play" / "feature-graphic-1024x500.png"
+)
 
 CJK_FONT_CANDIDATES = [
     "/System/Library/Fonts/Hiragino Sans GB.ttc",
@@ -182,6 +190,126 @@ def generate_og_cover(master: Image.Image, out_path: Path) -> None:
     base.convert("RGB").save(out_path, format="PNG", optimize=True)
 
 
+def generate_play_feature_graphic(master: Image.Image, out_path: Path) -> None:
+    """Generate a 1024x500 opaque RGB Feature Graphic for Google Play Console."""
+    width, height = 1024, 500
+    base = build_gradient_canvas(width, height).convert("RGBA")
+
+    glow_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    gdraw = ImageDraw.Draw(glow_layer)
+    gdraw.ellipse((40, 20, 460, 440), fill=(125, 166, 255, 64))
+    gdraw.ellipse((200, 160, 560, 490), fill=(242, 184, 200, 46))
+    gdraw.ellipse((660, -40, 1050, 320), fill=(125, 166, 255, 28))
+    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(radius=76))
+    base = Image.alpha_composite(base, glow_layer)
+
+    frame_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    fdraw = ImageDraw.Draw(frame_layer)
+    fdraw.rounded_rectangle((28, 28, width - 29, height - 29), radius=24, outline=(180, 204, 255, 34), width=2)
+    fdraw.line((370, 84, 370, height - 84), fill=(180, 204, 255, 26), width=1)
+    fdraw.polygon([(944, 68), (958, 82), (944, 96), (930, 82)], outline=(125, 166, 255, 70))
+    fdraw.polygon([(944, 404), (954, 414), (944, 424), (934, 414)], outline=(242, 184, 200, 70))
+    base = Image.alpha_composite(base, frame_layer)
+
+    icon_size = 240
+    icon_x, icon_y = 78, (height - icon_size) // 2
+
+    shadow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    sdraw = ImageDraw.Draw(shadow)
+    sdraw.rounded_rectangle(
+        (icon_x, icon_y + 14, icon_x + icon_size, icon_y + icon_size + 14),
+        radius=52,
+        fill=(4, 8, 18, 175),
+    )
+    shadow = shadow.filter(ImageFilter.GaussianBlur(radius=24))
+    base = Image.alpha_composite(base, shadow)
+
+    icon_resized = master.resize((icon_size, icon_size), Image.Resampling.LANCZOS).convert("RGBA")
+    icon_mask = rounded_mask(icon_size, radius=52)
+    base.paste(icon_resized, (icon_x, icon_y), icon_mask)
+
+    rim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    rdraw = ImageDraw.Draw(rim)
+    rdraw.rounded_rectangle(
+        (icon_x, icon_y, icon_x + icon_size - 1, icon_y + icon_size - 1),
+        radius=52,
+        outline=(225, 236, 255, 72),
+        width=2,
+    )
+    base = Image.alpha_composite(base, rim)
+
+    overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    tdraw = ImageDraw.Draw(overlay)
+    text_x = 416
+
+    font_badge = load_font(LATIN_FONT_CANDIDATES, 16)
+    font_title = load_font(CJK_FONT_CANDIDATES, 62)
+    font_subtitle = load_font(LATIN_FONT_CANDIDATES, 27)
+    font_desc = load_font(CJK_FONT_CANDIDATES, 20)
+    font_chip = load_font(LATIN_FONT_CANDIDATES, 16)
+
+    badge_text = "99 OPTICAL FILTERS  ·  100% LOCAL"
+    bb = tdraw.textbbox((0, 0), badge_text, font=font_badge)
+    bw = (bb[2] - bb[0]) + 28
+    bh = 34
+    badge_y = 104
+    tdraw.rounded_rectangle(
+        (text_x, badge_y, text_x + bw, badge_y + bh),
+        radius=17,
+        fill=(125, 166, 255, 34),
+        outline=(125, 166, 255, 110),
+        width=1,
+    )
+    tdraw.text((text_x + 14, badge_y + 7), badge_text, font=font_badge, fill=(186, 212, 255, 255))
+
+    tdraw.text((text_x, 158), "水印工坊", font=font_title, fill=(248, 250, 252, 255))
+    tdraw.text((text_x + 2, 240), "Watermark Effect Studio", font=font_subtitle, fill=(185, 200, 228, 255))
+    tdraw.text((text_x + 2, 288), "光学折射 · 冰晶玉质 · 零上传离线多图层创作", font=font_desc, fill=(152, 170, 206, 255))
+
+    chips = ["Android", "99 Filters", "Offline First", "Open Source"]
+    cx = text_x
+    cy = 348
+    for idx, label in enumerate(chips):
+        cb = tdraw.textbbox((0, 0), label, font=font_chip)
+        cw = (cb[2] - cb[0]) + 24
+        ch = 32
+        accent = (242, 184, 200, 110) if idx == 3 else (180, 204, 255, 72)
+        fill = (242, 184, 200, 24) if idx == 3 else (255, 255, 255, 18)
+        tdraw.rounded_rectangle(
+            (cx, cy, cx + cw, cy + ch),
+            radius=16,
+            fill=fill,
+            outline=accent,
+            width=1,
+        )
+        tdraw.text((cx + 12, cy + 6), label, font=font_chip, fill=(224, 232, 248, 255))
+        cx += cw + 10
+
+    base = Image.alpha_composite(base, overlay)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    base.convert("RGB").save(out_path, format="PNG", optimize=True)
+
+
+def flatten_ios_appicons(bg_rgb: tuple[int, int, int] = (16, 21, 36)) -> int:
+    """Strip alpha channels from all iOS AppIcon PNGs to satisfy App Store Connect ITMS-90717."""
+    if not IOS_APPICON_DIR.exists():
+        return 0
+
+    updated = 0
+    for icon_path in sorted(IOS_APPICON_DIR.glob("*.png")):
+        with Image.open(icon_path) as img:
+            if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
+                rgba = img.convert("RGBA")
+                bg = Image.new("RGBA", rgba.size, (*bg_rgb, 255))
+                flattened = Image.alpha_composite(bg, rgba).convert("RGB")
+                flattened.save(icon_path, format="PNG", optimize=True)
+                updated += 1
+            elif img.mode != "RGB":
+                img.convert("RGB").save(icon_path, format="PNG", optimize=True)
+                updated += 1
+    return updated
+
+
 def main() -> None:
     if not MASTER_ICON.exists():
         raise FileNotFoundError(f"Master icon not found: {MASTER_ICON}")
@@ -199,6 +327,13 @@ def main() -> None:
     generate_og_cover(master, OG_COVER_PATH)
     og = Image.open(OG_COVER_PATH)
     print(f"Generated {OG_COVER_PATH.relative_to(ROOT)} ({og.size[0]}x{og.size[1]}, {og.mode})")
+
+    generate_play_feature_graphic(master, PLAY_FEATURE_GRAPHIC_PATH)
+    fg = Image.open(PLAY_FEATURE_GRAPHIC_PATH)
+    print(f"Generated {PLAY_FEATURE_GRAPHIC_PATH.relative_to(ROOT)} ({fg.size[0]}x{fg.size[1]}, {fg.mode})")
+
+    flattened_count = flatten_ios_appicons()
+    print(f"Flattened {flattened_count} iOS AppIcon PNGs to opaque RGB")
 
 
 if __name__ == "__main__":
