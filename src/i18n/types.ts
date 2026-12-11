@@ -25,7 +25,7 @@ export interface EffectTabItem {
 }
 
 export interface DownloadCardItem {
-  id: "ios" | "android" | "web";
+  id: "ios" | "android";
   badge: string;
   title: string;
   subtitle: string;
@@ -33,8 +33,6 @@ export interface DownloadCardItem {
   bullets: string[];
   primaryLabel: string;
   primaryHref: string;
-  secondaryLabel?: string;
-  secondaryHref?: string;
 }
 
 export interface FaqItem {
@@ -56,7 +54,6 @@ export interface SiteTranslations {
     themeDark: string;
     themeSystem: string;
     openMenu: string;
-    openStudio: string;
   };
   hero: {
     badge: string;
@@ -64,22 +61,15 @@ export interface SiteTranslations {
     subtitle: string;
     ctaIos: string;
     ctaAndroid: string;
-    ctaWeb: string;
     statEffects: string;
     statLocal: string;
     statLicense: string;
     previewTitle: string;
     previewSubtitle: string;
-    previewPresetLabel: string;
-    previewIntensityLabel: string;
-    previewBackdropLight: string;
-    previewBackdropDark: string;
-    previewSampleMark: string;
-    previewSampleSub: string;
-    previewPresets: {
-      id: EffectCategoryKey;
+    previewScreens: {
+      id: "frost" | "enamel" | "antitheft";
       label: string;
-      tag: string;
+      caption: string;
     }[];
   };
   features: {
@@ -125,7 +115,7 @@ export interface SiteTranslations {
     appIdLabel: string;
     licenseText: string;
     githubLabel: string;
-    webStudioLabel: string;
+    supportEmailLabel: string;
     languagesHeading: string;
     copyright: string;
   };

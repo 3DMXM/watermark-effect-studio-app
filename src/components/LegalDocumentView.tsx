@@ -97,16 +97,6 @@ export function LegalDocumentView({ locale, kind }: LegalDocumentViewProps) {
               <ExternalLink className="h-4 w-4" />
             </a>
           </Button>
-          <Button asChild variant="outline">
-            <a
-              href={SITE_META.webStudioUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>{bundle.labels.openWebStudio}</span>
-              <ExternalLink className="h-4 w-4" />
-            </a>
-          </Button>
         </div>
       </div>
     </section>

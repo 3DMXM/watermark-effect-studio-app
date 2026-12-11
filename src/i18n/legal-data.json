@@ -10,7 +10,6 @@
       "effectiveDateLabel": "生效日期",
       "appIdLabel": "应用标识符",
       "developerLabel": "开发者",
-      "openWebStudio": "打开网页版工作台",
       "openGithub": "前往 GitHub 反馈问题"
     },
     "privacy": {
@@ -80,7 +79,6 @@
       "effectiveDateLabel": "Effective Date",
       "appIdLabel": "Application ID",
       "developerLabel": "Developer",
-      "openWebStudio": "Launch Web Studio",
       "openGithub": "Report an Issue on GitHub"
     },
     "privacy": {

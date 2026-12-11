@@ -1,8 +1,6 @@
 import {
   Check,
   Download,
-  ExternalLink,
-  Globe,
   Smartphone,
   TabletSmartphone,
 } from "lucide-react";
@@ -16,7 +14,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import type { SiteTranslations } from "@/i18n";
+import { SITE_META, type SiteTranslations } from "@/i18n";
 
 interface DownloadSectionProps {
   t: SiteTranslations;
@@ -25,7 +23,6 @@ interface DownloadSectionProps {
 const CARD_ICONS = {
   ios: Smartphone,
   android: TabletSmartphone,
-  web: Globe,
 };
 
 export function DownloadSection({ t }: DownloadSectionProps) {
@@ -44,10 +41,14 @@ export function DownloadSection({ t }: DownloadSectionProps) {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
           {t.download.cards.map((card) => {
             const Icon = CARD_ICONS[card.id];
-            const isWeb = card.id === "web";
+            const href =
+              card.id === "ios"
+                ? SITE_META.iosStoreUrl
+                : SITE_META.androidStoreUrl;
+            const isPlaceholder = href === "#";
             return (
               <Card
                 key={card.id}
@@ -59,9 +60,7 @@ export function DownloadSection({ t }: DownloadSectionProps) {
                       <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <Badge variant={isWeb ? "default" : "secondary"}>
-                        {card.badge}
-                      </Badge>
+                      <Badge variant="secondary">{card.badge}</Badge>
                     </div>
                     <CardTitle className="text-xl">{card.title}</CardTitle>
                     <CardDescription>{card.subtitle}</CardDescription>
@@ -85,33 +84,20 @@ export function DownloadSection({ t }: DownloadSectionProps) {
                   </CardContent>
                 </div>
 
-                <CardFooter className="flex flex-col gap-2.5 pt-2">
+                <CardFooter className="pt-2">
                   <Button asChild className="w-full">
                     <a
-                      href={card.primaryHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={href}
+                      target={isPlaceholder ? undefined : "_blank"}
+                      rel={isPlaceholder ? undefined : "noopener noreferrer"}
+                      onClick={(e) => {
+                        if (isPlaceholder) e.preventDefault();
+                      }}
                     >
-                      {isWeb ? (
-                        <ExternalLink className="h-4 w-4" />
-                      ) : (
-                        <Download className="h-4 w-4" />
-                      )}
+                      <Download className="h-4 w-4" />
                       <span>{card.primaryLabel}</span>
                     </a>
                   </Button>
-                  {card.secondaryLabel && card.secondaryHref && (
-                    <Button asChild variant="outline" className="w-full">
-                      <a
-                        href={card.secondaryHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Download className="h-4 w-4" />
-                        <span>{card.secondaryLabel}</span>
-                      </a>
-                    </Button>
-                  )}
                 </CardFooter>
               </Card>
             );

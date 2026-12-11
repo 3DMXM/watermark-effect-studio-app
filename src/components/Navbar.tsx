@@ -6,7 +6,6 @@ import {
   Menu,
   Moon,
   Sun,
-  ExternalLink,
   ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -29,7 +28,6 @@ import {
   LANG_STORAGE_KEY,
   LOCALE_LIST,
   LOCALE_MAP,
-  SITE_META,
   type LocaleCode,
   type SiteTranslations,
 } from "@/i18n";
@@ -189,18 +187,6 @@ export function Navbar({
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {/* Desktop Studio CTA */}
-          <Button asChild size="sm" className="hidden sm:inline-flex h-9">
-            <a
-              href={SITE_META.webStudioUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>{t.nav.openStudio}</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          </Button>
-
           {/* Mobile Drawer */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
@@ -300,19 +286,6 @@ export function Navbar({
                     );
                   })}
                 </div>
-              </div>
-
-              <div className="mt-auto pt-5">
-                <Button asChild className="min-h-[44px] w-full">
-                  <a
-                    href={SITE_META.webStudioUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>{t.nav.openStudio}</span>
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                </Button>
               </div>
             </SheetContent>
           </Sheet>

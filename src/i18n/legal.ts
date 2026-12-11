@@ -23,7 +23,6 @@ export interface LegalBundle {
     effectiveDateLabel: string;
     appIdLabel: string;
     developerLabel: string;
-    openWebStudio: string;
     openGithub: string;
   };
   privacy: LegalPageContent;

@@ -15,7 +15,6 @@ const templateHtml = fs.readFileSync(path.join(distDir, "index.html"), "utf-8");
 const SITE_URL = (process.env.SITE_URL || seoData.siteUrl).replace(/\/+$/, "");
 const APP_ID = seoData.appId;
 const REPO_URL = seoData.repoUrl;
-const WEB_STUDIO_URL = seoData.webStudioUrl;
 const LOCALES = seoData.locales;
 const LOCALE_CODES = Object.keys(LOCALES);
 
@@ -47,7 +46,7 @@ function buildJsonLd(meta) {
       name: meta.appName,
       alternateName: "Watermark Effect Studio",
       applicationCategory: "MultimediaApplication",
-      operatingSystem: "iOS 17.0+, Android 7.0+, Web",
+      operatingSystem: "iOS 17.0+, Android 7.0+",
       identifier: APP_ID,
       url: canonicalUrl,
       downloadUrl: `${REPO_URL}/releases`,
@@ -100,7 +99,6 @@ function buildNoscript(meta) {
 ${featureItems}
         </ul>
         <p>
-          <a href="${escapeHtml(WEB_STUDIO_URL)}">${escapeHtml(WEB_STUDIO_URL)}</a> |
           <a href="${escapeHtml(REPO_URL)}">GitHub</a>
         </p>
         <nav aria-label="Languages">${langLinks}</nav>

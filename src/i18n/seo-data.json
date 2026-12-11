@@ -2,8 +2,13 @@
   "appId": "com.gloscai.watermark",
   "siteUrl": "https://watermark.gloscai.com",
   "repoUrl": "https://github.com/anzhe7228/watermark-effect-studio",
-  "webStudioUrl": "https://anzhe7228.github.io/watermark-effect-studio/",
-  "offlineFileUrl": "https://github.com/anzhe7228/watermark-effect-studio/blob/main/index.html",
+  "iosStoreUrl": "#",
+  "androidStoreUrl": "#",
+  "supportEmail": "support@gloscai.com",
+  "icpNumber": "沪ICP备2026003781号-1",
+  "icpUrl": "https://beian.miit.gov.cn/",
+  "policeNumber": "沪公网安备31011202022083号",
+  "policeUrl": "http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=31011202022083",
   "locales": {
     "zh": {
       "code": "zh",
@@ -14,14 +19,14 @@
       "shortLabel": "中文",
       "appName": "水印工坊",
       "title": "水印工坊 — 99 款实时光学质感与防盗水印工作台 | 免费开源离线",
-      "description": "水印工坊（Watermark Effect Studio）是一款纯本地离线运行的多图层水印与光学滤镜工作室。内置 99 款冰透凝霜、掐丝珐琅、日漫贴纸与 WebGL2 折光滤镜，支持 iOS、Android 与浏览器单文件离线使用。",
+      "description": "水印工坊（Watermark Effect Studio）是一款纯本地离线运行的多图层水印与光学滤镜工作室。内置 99 款冰透凝霜、掐丝珐琅、日漫贴纸与 WebGL2 折光滤镜，支持 iOS 与 Android 原生客户端离线使用。",
       "keywords": "水印工坊,水印效果工作室,光学水印,冰透凝霜,掐丝珐琅,日漫贴纸,折光滤镜,防盗水印,去白底,开源工具,com.gloscai.watermark",
       "noscriptTagline": "99 款实时光学质感与水印滤镜 · 100% 本地离线运算 · 永久免费开源",
       "noscriptFeatures": [
         "99 款光学质感与水印滤镜（古风质感、稿风立体、日漫贴纸、WebGL2 折光、全屏防盗）",
         "智能多段填色与 6 色精选预设，支持画笔涂抹与局部套索改色",
         "多图层文件夹编组与一键提取线稿，透明底 PNG 超清导出",
-        "100% 本地 Canvas 与 WebGL2 运算，零服务器上传，支持 iOS / Android 原生应用与单文件离线"
+        "100% 本地 Canvas 与 WebGL2 运算，零服务器上传，支持 iOS 与 Android 原生应用"
       ]
     },
     "en": {
@@ -33,14 +38,14 @@
       "shortLabel": "EN",
       "appName": "Watermark Effect Studio",
       "title": "Watermark Effect Studio — 99 Real-Time Optical & Anti-Theft Watermark Effects | Free & Open Source",
-      "description": "Watermark Effect Studio is a 100% local, offline-first multi-layer watermark and optical shader studio. Explore 99 crafted effects including ice frost, cloisonne enamel, anime stickers, and WebGL2 refraction on iOS, Android, and Web.",
+      "description": "Watermark Effect Studio is a 100% local, offline-first multi-layer watermark and optical shader studio. Explore 99 crafted effects including ice frost, cloisonne enamel, anime stickers, and WebGL2 refraction on iOS and Android.",
       "keywords": "Watermark Effect Studio,optical watermark,glass refraction filter,anime sticker watermark,anti-theft watermark,offline image editor,open source,com.gloscai.watermark",
       "noscriptTagline": "99 Real-Time Optical & Watermark Effects · 100% Local Offline Processing · Free & Open Source",
       "noscriptFeatures": [
         "99 optical & watermark filters spanning Classical Frost, Relief Craft, Anime Stickers, WebGL2 Refraction, and Fullscreen Anti-Theft",
         "Smart multi-stop gradient coloring with curated 6-color presets and freehand brush painting",
         "Multi-layer grouping, one-click line-art extraction, and lossless transparent PNG export",
-        "100% local Canvas & WebGL2 computation with zero uploads across iOS, Android, and single-file Web"
+        "100% local Canvas & WebGL2 computation with zero uploads across native iOS and Android apps"
       ]
     },
     "jp": {

@@ -73,15 +73,6 @@ export function Footer({ locale, t }: FooterProps) {
               <span>{t.footer.githubLabel}</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
-            <a
-              href={SITE_META.webStudioUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-background/80 px-3.5 py-2 text-sm font-medium transition-colors hover:bg-accent"
-            >
-              <span>{t.footer.webStudioLabel}</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
           </div>
         </div>
 
@@ -121,8 +112,35 @@ export function Footer({ locale, t }: FooterProps) {
         </div>
 
         <div className="flex flex-col gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>{t.footer.copyright}</p>
-          <p className="font-mono">{SITE_META.appId}</p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <p>{t.footer.copyright}</p>
+            <a
+              href={SITE_META.icpUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-foreground"
+            >
+              {SITE_META.icpNumber}
+            </a>
+            <a
+              href={SITE_META.policeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-foreground"
+            >
+              {SITE_META.policeNumber}
+            </a>
+            <span>
+              {t.footer.supportEmailLabel}:{" "}
+              <a
+                href={`mailto:${SITE_META.supportEmail}`}
+                className="transition-colors hover:text-foreground"
+              >
+                {SITE_META.supportEmail}
+              </a>
+            </span>
+          </div>
+          <p className="font-mono shrink-0">{SITE_META.appId}</p>
         </div>
       </div>
     </footer>

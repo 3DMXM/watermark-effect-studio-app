@@ -34,8 +34,13 @@ export const SITE_META = {
   appId: seoData.appId,
   siteUrl: seoData.siteUrl,
   repoUrl: seoData.repoUrl,
-  webStudioUrl: seoData.webStudioUrl,
-  offlineFileUrl: seoData.offlineFileUrl,
+  iosStoreUrl: seoData.iosStoreUrl,
+  androidStoreUrl: seoData.androidStoreUrl,
+  supportEmail: seoData.supportEmail,
+  icpNumber: seoData.icpNumber,
+  icpUrl: seoData.icpUrl,
+  policeNumber: seoData.policeNumber,
+  policeUrl: seoData.policeUrl,
 } as const;
 
 export const LOCALE_MAP = seoData.locales as Record<LocaleCode, LocaleMeta>;
