@@ -7,6 +7,8 @@ import { DownloadSection } from "@/components/DownloadSection";
 import { PrivacySection } from "@/components/PrivacySection";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
+import { PrivacyPolicyPage } from "@/pages/PrivacyPolicyPage";
+import { SupportPage } from "@/pages/SupportPage";
 import { useTheme } from "@/hooks/use-theme";
 import { useLocaleHead } from "@/hooks/use-locale-head";
 import {
@@ -16,9 +18,9 @@ import {
   type LocaleCode,
 } from "@/i18n";
 
-function RootRedirect() {
+function RootRedirect({ subPath = "" }: { subPath?: string }) {
   const target = detectPreferredLocale();
-  return <Navigate to={`/${target}`} replace />;
+  return <Navigate to={`/${target}${subPath}`} replace />;
 }
 
 function LocalePage({ locale }: { locale: LocaleCode }) {
@@ -48,11 +50,14 @@ function LocalePage({ locale }: { locale: LocaleCode }) {
   );
 }
 
-function LocaleRouteGuard() {
+function LocaleRouteGuard({ page = "home" }: { page?: "home" | "privacy" | "support" }) {
   const { lang } = useParams<{ lang: string }>();
+  const suffix = page === "home" ? "" : `/${page}`;
   if (!isLocaleCode(lang)) {
-    return <Navigate to={`/${detectPreferredLocale()}`} replace />;
+    return <Navigate to={`/${detectPreferredLocale()}${suffix}`} replace />;
   }
+  if (page === "privacy") return <PrivacyPolicyPage locale={lang} />;
+  if (page === "support") return <SupportPage locale={lang} />;
   return <LocalePage locale={lang} />;
 }
 
@@ -61,7 +66,11 @@ export function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<RootRedirect />} />
-        <Route path="/:lang" element={<LocaleRouteGuard />} />
+        <Route path="/privacy" element={<RootRedirect subPath="/privacy" />} />
+        <Route path="/support" element={<RootRedirect subPath="/support" />} />
+        <Route path="/:lang" element={<LocaleRouteGuard page="home" />} />
+        <Route path="/:lang/privacy" element={<LocaleRouteGuard page="privacy" />} />
+        <Route path="/:lang/support" element={<LocaleRouteGuard page="support" />} />
         <Route path="*" element={<RootRedirect />} />
       </Routes>
     </BrowserRouter>

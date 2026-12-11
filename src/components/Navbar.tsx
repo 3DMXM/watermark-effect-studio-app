@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Globe,
   Laptop,
@@ -51,6 +51,7 @@ export function Navbar({
   onThemeChange,
 }: NavbarProps) {
   const navigate = useNavigate();
+  const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const currentMeta = LOCALE_MAP[locale];
 
@@ -60,17 +61,19 @@ export function Navbar({
     } catch {
       // ignore
     }
-    const hash = window.location.hash || "";
-    navigate(`/${nextLocale}${hash}`);
+    const suffixMatch = location.pathname.match(/^\/[^/]+(\/(?:privacy|support))\/?$/);
+    const subPath = suffixMatch ? suffixMatch[1] : "";
+    const hash = subPath ? "" : window.location.hash || "";
+    navigate(`/${nextLocale}${subPath}${hash}`);
     setMobileOpen(false);
   };
 
   const navLinks = [
-    { href: "#features", label: t.nav.features },
-    { href: "#effects", label: t.nav.effects },
-    { href: "#download", label: t.nav.download },
-    { href: "#privacy", label: t.nav.privacy },
-    { href: "#faq", label: t.nav.faq },
+    { href: `/${locale}#features`, label: t.nav.features },
+    { href: `/${locale}#effects`, label: t.nav.effects },
+    { href: `/${locale}#download`, label: t.nav.download },
+    { href: `/${locale}#privacy`, label: t.nav.privacy },
+    { href: `/${locale}#faq`, label: t.nav.faq },
   ];
 
   const ThemeIcon =
@@ -80,8 +83,8 @@ export function Navbar({
     <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/80 backdrop-blur-xl">
       <div className="container flex h-16 items-center justify-between gap-3">
         {/* Brand */}
-        <a
-          href="#top"
+        <Link
+          to={`/${locale}`}
           className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <img
@@ -94,7 +97,7 @@ export function Navbar({
           <span className="truncate text-base font-semibold tracking-tight">
             {currentMeta.appName}
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Nav Links */}
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">

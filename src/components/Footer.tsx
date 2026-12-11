@@ -10,6 +10,7 @@ import {
   type LocaleCode,
   type SiteTranslations,
 } from "@/i18n";
+import { getLegalCopy } from "@/i18n/legal";
 
 interface FooterProps {
   locale: LocaleCode;
@@ -18,6 +19,7 @@ interface FooterProps {
 
 export function Footer({ locale, t }: FooterProps) {
   const currentMeta = LOCALE_MAP[locale];
+  const legal = getLegalCopy(locale);
 
   return (
     <footer className="border-t border-border/70 bg-card/40 py-12">
@@ -50,6 +52,18 @@ export function Footer({ locale, t }: FooterProps) {
           </div>
 
           <div className="flex flex-wrap gap-3">
+            <Link
+              to={`/${locale}/privacy`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-background/80 px-3.5 py-2 text-sm font-medium transition-colors hover:bg-accent"
+            >
+              <span>{legal.labels.privacyPolicy}</span>
+            </Link>
+            <Link
+              to={`/${locale}/support`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-background/80 px-3.5 py-2 text-sm font-medium transition-colors hover:bg-accent"
+            >
+              <span>{legal.labels.support}</span>
+            </Link>
             <a
               href={SITE_META.repoUrl}
               target="_blank"

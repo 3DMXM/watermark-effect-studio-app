@@ -1,5 +1,8 @@
 import { useEffect } from "react";
 import { LOCALE_CODES, LOCALE_MAP, SITE_META, type LocaleCode } from "@/i18n";
+import { getLegalCopy } from "@/i18n/legal";
+
+export type PageKind = "home" | "privacy" | "support";
 
 function upsertMeta(attr: "name" | "property", key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -25,28 +28,44 @@ function upsertLink(rel: string, href: string, hreflang?: string) {
   el.setAttribute("href", href);
 }
 
-export function useLocaleHead(locale: LocaleCode) {
+export function useLocaleHead(locale: LocaleCode, page: PageKind = "home") {
   useEffect(() => {
     const meta = LOCALE_MAP[locale];
     const root = document.documentElement;
     root.setAttribute("lang", meta.htmlLang);
     root.setAttribute("dir", meta.dir);
 
-    document.title = meta.title;
-    upsertMeta("name", "description", meta.description);
-    upsertMeta("name", "keywords", meta.keywords);
-    upsertMeta("property", "og:title", meta.title);
-    upsertMeta("property", "og:description", meta.description);
-    upsertMeta("property", "og:image", "/og-cover.png");
-    upsertMeta("property", "og:url", `${SITE_META.siteUrl}/${locale}/`);
-    upsertMeta("name", "twitter:title", meta.title);
-    upsertMeta("name", "twitter:description", meta.description);
+    const legal = getLegalCopy(locale);
+    const title =
+      page === "privacy"
+        ? legal.privacy.metaTitle
+        : page === "support"
+          ? legal.support.metaTitle
+          : meta.title;
+    const description =
+      page === "privacy"
+        ? legal.privacy.description
+        : page === "support"
+          ? legal.support.description
+          : meta.description;
+    const suffix = page === "home" ? "/" : `/${page}/`;
+    const canonicalUrl = `${SITE_META.siteUrl}/${locale}${suffix}`;
 
-    upsertLink("canonical", `${SITE_META.siteUrl}/${locale}/`);
+    document.title = title;
+    upsertMeta("name", "description", description);
+    upsertMeta("name", "keywords", meta.keywords);
+    upsertMeta("property", "og:title", title);
+    upsertMeta("property", "og:description", description);
+    upsertMeta("property", "og:image", "/og-cover.png");
+    upsertMeta("property", "og:url", canonicalUrl);
+    upsertMeta("name", "twitter:title", title);
+    upsertMeta("name", "twitter:description", description);
+
+    upsertLink("canonical", canonicalUrl);
     for (const code of LOCALE_CODES) {
       const m = LOCALE_MAP[code];
-      upsertLink("alternate", `${SITE_META.siteUrl}/${code}/`, m.hreflang);
+      upsertLink("alternate", `${SITE_META.siteUrl}/${code}${suffix}`, m.hreflang);
     }
-    upsertLink("alternate", `${SITE_META.siteUrl}/en/`, "x-default");
-  }, [locale]);
+    upsertLink("alternate", `${SITE_META.siteUrl}/en${suffix}`, "x-default");
+  }, [locale, page]);
 }
