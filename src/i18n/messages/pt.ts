@@ -15,14 +15,14 @@ export const pt: SiteTranslations = {
     openMenu: "Abrir menu",
   },
   hero: {
-    badge: "100% Local Offline · Gratuito e Código Aberto · iOS / Android",
+    badge: "Edição de imagens offline · Gratuito e Código Aberto · iOS / Android",
     title: "Refrate cada marca d'água com brilho cristalino e textura de jade",
     subtitle:
-      "O Estúdio Marca d'Água (Watermark Effect Studio) reúne 99 filtros ópticos e de proteção em tempo real. Tudo roda 100% localmente via Canvas e WebGL2 — sem conta e sem envio para servidores.",
+      "O Estúdio Marca d'Água (Watermark Effect Studio) reúne 99 filtros ópticos e de proteção em tempo real. As imagens são processadas no seu aparelho via Canvas e WebGL2, sem conta nem envio das imagens a servidores.",
     ctaIos: "Baixar para iOS",
     ctaAndroid: "Baixar para Android",
     statEffects: "99 filtros ao vivo",
-    statLocal: "100% local e offline",
+    statLocal: "Processamento de imagens 100% local",
     statLicense: "Código aberto MIT",
     previewTitle: "Interface real do aplicativo",
     previewSubtitle: "Estúdio móvel nativo com temas claro e escuro",
@@ -201,7 +201,7 @@ export const pt: SiteTranslations = {
         bullets: [
           "Renderização por hardware estável para telas grandes e lotes",
           "Recuperação automática via IndexedDB local após interrupções",
-          "Zero anúncios, zero serviços em segundo plano, permissões mínimas",
+          "Pode exibir um anúncio do Google AdMob ao abrir o app se houver conexão",
         ],
         primaryLabel: "Disponível no Google Play (Em análise)",
         primaryHref: "#",
@@ -212,7 +212,7 @@ export const pt: SiteTranslations = {
     eyebrow: "Privacidade e Código Aberto",
     title: "Suas criações nunca saem do seu dispositivo",
     subtitle:
-      "O Estúdio Marca d'Água executa todo processamento exclusivamente no lado do cliente. Não há servidor de upload nem rastreamento.",
+      "O Estúdio Marca d'Água processa e exporta imagens no seu aparelho sem enviá-las. Os anúncios de abertura do app do Google AdMob são exclusivos do Android.",
     pillars: [
       {
         title: "Zero envio a servidores",
@@ -220,7 +220,7 @@ export const pt: SiteTranslations = {
           "Decodificação de imagem, refração óptica, extração de linhas e codificação PNG acontecem na memória local via Canvas e WebGL2.",
       },
       {
-        title: "Sem conta, anúncios ou cobranças",
+        title: "Sem conta ou cobranças",
         description:
           "Todos os 99 efeitos e paletas de 6 cores são liberados gratuitamente desde o início.",
       },
@@ -242,9 +242,9 @@ export const pt: SiteTranslations = {
     items: [
       {
         id: "offline",
-        question: "O Estúdio Marca d'Água funciona totalmente sem internet?",
+        question: "Posso editar e exportar imagens sem internet?",
         answer:
-          "Sim. Tanto os apps iOS/Android quanto o arquivo único index.html executam todos os 99 filtros e shaders WebGL2 localmente sem conexão.",
+          "Sim. Os apps para iOS e Android e o arquivo independente index.html executam todos os 99 filtros e shaders WebGL2 sem conexão. No Android, os anúncios de abertura e as solicitações de privacidade dos anúncios precisam de internet.",
       },
       {
         id: "privacy",
@@ -266,9 +266,9 @@ export const pt: SiteTranslations = {
       },
       {
         id: "mobile",
-        question: "Quais permissões os apps de iOS e Android pedem?",
+        question: "Quais permissões são necessárias para importar ou salvar imagens?",
         answer:
-          "Apenas acesso a fotos e arquivos quando você importa ou salva imagens (iOS 17.0+ e Android 7.0+). Nenhuma permissão de localização ou contatos é solicitada.",
+          "O app solicita acesso a fotos ou arquivos quando necessário para importar ou salvar imagens (iOS 17.0+ e Android 7.0+).",
       },
       {
         id: "license",
@@ -281,7 +281,7 @@ export const pt: SiteTranslations = {
   footer: {
     tagline: "Estúdio local open source de marcas d'água multicamadas e filtros ópticos",
     appIdLabel: "ID do App",
-    licenseText: "Licença MIT · Gratuito e sem anúncios",
+    licenseText: "Licença MIT · Gratuito",
     githubLabel: "Repositório GitHub",
     supportEmailLabel: "E-mail de suporte",
     languagesHeading: "Disponível em 10 idiomas",

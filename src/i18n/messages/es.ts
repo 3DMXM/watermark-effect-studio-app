@@ -15,7 +15,7 @@ export const es: SiteTranslations = {
     openMenu: "Abrir menú",
   },
   hero: {
-    badge: "100 % Local Sin Conexión · Gratis y Código Abierto · iOS / Android",
+    badge: "Edición de imágenes sin conexión · Gratis y Código Abierto · iOS / Android",
     title: "Refracta cada marca de agua con acabado cristalino y textura de jade",
     subtitle:
       "Estudio Marca de Agua (Watermark Effect Studio) reúne 99 filtros ópticos y de protección en tiempo real. Procesamiento 100 % local mediante Canvas y WebGL2, sin registro ni subidas a servidores.",
@@ -69,9 +69,9 @@ export const es: SiteTranslations = {
       {
         id: "privacy",
         badge: "Cero Subidas",
-        title: "Privacidad 100 % local sin servidores",
+        title: "Procesamiento local de imágenes sin subidas",
         description:
-          "Todo permanece en la memoria local de Canvas y WebGL2, con respaldo automático en IndexedDB ante recargas accidentales.",
+          "Las imágenes se procesan localmente con Canvas y WebGL2, y los borradores se guardan automáticamente en IndexedDB.",
       },
       {
         id: "tauri",
@@ -175,7 +175,7 @@ export const es: SiteTranslations = {
     eyebrow: "Descargas",
     title: "Elige tu plataforma móvil",
     subtitle:
-      "Aplicaciones nativas ligeras con Tauri v2 para iOS y Android, listas para trabajar 100 % sin conexión.",
+      "Aplicaciones nativas ligeras con Tauri v2 para editar y exportar imágenes sin conexión en iOS y Android.",
     appIdLabel: "ID de App",
     cards: [
       {
@@ -201,7 +201,7 @@ export const es: SiteTranslations = {
         bullets: [
           "Renderizado por hardware fluido en lienzos grandes y lotes",
           "Recuperación automática local en IndexedDB ante cierres",
-          "Sin anuncios, sin procesos ocultos y permisos mínimos",
+          "Puede mostrar un anuncio de Google AdMob al abrir la aplicación si hay conexión",
         ],
         primaryLabel: "Disponible en Google Play (En revisión)",
         primaryHref: "#",
@@ -212,7 +212,7 @@ export const es: SiteTranslations = {
     eyebrow: "Privacidad y Código Abierto",
     title: "Tus obras nunca salen de tu dispositivo",
     subtitle:
-      "Estudio Marca de Agua se ejecuta íntegramente en tu navegador o dispositivo. No existe servidor receptor ni telemetría.",
+      "Estudio Marca de Agua procesa y exporta imágenes en tu dispositivo sin subirlas. Los anuncios de Google AdMob al abrir la aplicación solo se muestran en Android.",
     pillars: [
       {
         title: "Cero subidas a servidores",
@@ -220,7 +220,7 @@ export const es: SiteTranslations = {
           "La lectura de imagen, refracción óptica, extracción de líneas y exportación PNG ocurren en la memoria local de Canvas y WebGL2.",
       },
       {
-        title: "Sin cuentas, anuncios ni pagos",
+        title: "Sin cuentas ni pagos",
         description:
           "Los 99 efectos y paletas de 6 colores están disponibles desde el primer segundo sin suscripciones ni muros de pago.",
       },
@@ -242,9 +242,9 @@ export const es: SiteTranslations = {
     items: [
       {
         id: "offline",
-        question: "¿Funciona Estudio Marca de Agua completamente sin conexión?",
+        question: "¿Puedo editar y exportar imágenes sin conexión?",
         answer:
-          "Sí. Tanto las apps nativas de iOS/Android como el archivo único index.html ejecutan los 99 filtros y shaders WebGL2 localmente sin necesitar Internet.",
+          "Sí. Las apps de iOS y Android y el archivo independiente index.html ejecutan los 99 filtros y shaders WebGL2 sin conexión. En Android, los anuncios de apertura y las solicitudes de privacidad publicitaria necesitan conexión a internet.",
       },
       {
         id: "privacy",
@@ -266,9 +266,9 @@ export const es: SiteTranslations = {
       },
       {
         id: "mobile",
-        question: "¿Qué permisos solicitan las apps de iOS y Android?",
+        question: "¿Qué permisos hacen falta para importar o guardar imágenes?",
         answer:
-          "Solo acceso a fotos y archivos al importar o guardar imágenes (iOS 17.0+ y Android 7.0+). No solicita ubicación, contactos ni permisos en segundo plano.",
+          "La app solicita acceso a fotos o archivos cuando es necesario para importar o guardar imágenes (iOS 17.0+ y Android 7.0+).",
       },
       {
         id: "license",
@@ -281,7 +281,7 @@ export const es: SiteTranslations = {
   footer: {
     tagline: "Estudio local y gratuito de marcas de agua multicapa y filtros ópticos",
     appIdLabel: "ID de App",
-    licenseText: "Licencia MIT · Gratis y sin anuncios",
+    licenseText: "Licencia MIT · Gratis",
     githubLabel: "Repositorio GitHub",
     supportEmailLabel: "Correo de soporte",
     languagesHeading: "Disponible en 10 idiomas",

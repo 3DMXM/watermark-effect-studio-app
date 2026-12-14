@@ -15,14 +15,14 @@ export const ko: SiteTranslations = {
     openMenu: "메뉴 열기",
   },
   hero: {
-    badge: "100% 로컬 오프라인 · 무료 오픈소스 · iOS / Android",
+    badge: "오프라인 이미지 편집 · 무료 오픈소스 · iOS / Android",
     title: "모든 워터마크에 수정과 비취의 광학적 입체감을 담다",
     subtitle:
       "워터마크 공방(Watermark Effect Studio)은 99가지 실시간 광학 질감 및 도용 방지 워터마크 필터를 제공하는 경량 스튜디오입니다. Canvas와 WebGL2 기반 100% 로컬 연산으로 로그인도 서버 업로드도 필요 없습니다.",
     ctaIos: "iOS 버전 받기",
     ctaAndroid: "Android 버전 받기",
     statEffects: "99종 실시간 필터",
-    statLocal: "100% 로컬 오프라인",
+    statLocal: "100% 로컬 이미지 처리",
     statLicense: "MIT 무료 오픈소스",
     previewTitle: "실제 앱 화면 미리보기",
     previewSubtitle: "라이트 · 다크 테마 기본 지원 모바일 작업실",
@@ -69,9 +69,9 @@ export const ko: SiteTranslations = {
       {
         id: "privacy",
         badge: "업로드 제로",
-        title: "서버 전송 없는 100% 로컬 프라이버시",
+        title: "서버 전송 없는 100% 로컬 이미지 처리",
         description:
-          "모든 연산이 기기 메모리 내 Canvas와 WebGL2에서 실행되며 IndexedDB 자동 임시 저장으로 새로고침 시에도 작업을 복구합니다.",
+          "이미지는 기기 내 Canvas와 WebGL2에서 처리되며 IndexedDB 자동 임시 저장으로 새로고침 시에도 작업을 복구합니다.",
       },
       {
         id: "tauri",
@@ -175,7 +175,7 @@ export const ko: SiteTranslations = {
     eyebrow: "다운로드",
     title: "사용 기기에 맞는 앱 선택",
     subtitle:
-      "Tauri v2 기반 iOS 및 Android 네이티브 앱으로 100% 오프라인 환경에서도 바로 작업할 수 있습니다.",
+      "Tauri v2 기반 iOS 및 Android 네이티브 앱에서 오프라인으로 이미지를 편집하고 내보낼 수 있습니다.",
     appIdLabel: "앱 식별자",
     cards: [
       {
@@ -201,7 +201,7 @@ export const ko: SiteTranslations = {
         bullets: [
           "하드웨어 가속 렌더링으로 대형 캔버스와 일괄 내보내기 안정화",
           "IndexedDB 자동 저장으로 예기치 않은 종료 후에도 레이어 복원",
-          "광고, 백그라운드 상주, 불필요한 권한 요청 없음",
+          "인터넷에 연결되어 있을 때 Google AdMob 앱 오프닝 광고가 표시될 수 있습니다",
         ],
         primaryLabel: "Google Play에서 받기 (심사 중)",
         primaryHref: "#",
@@ -212,7 +212,7 @@ export const ko: SiteTranslations = {
     eyebrow: "개인정보 보호 및 오픈소스",
     title: "당신의 작품은 기기 밖으로 나가지 않습니다",
     subtitle:
-      "워터마크 공방은 순수 클라이언트 로컬 연산 구조를 사용합니다. 이미지를 수신하는 서버도, 추적기도, 로그인 장벽도 없습니다.",
+      "워터마크 공방은 이미지를 업로드하지 않고 기기에서 편집하고 내보냅니다. Google AdMob 앱 오프닝 광고는 Android에서만 표시됩니다.",
     pillars: [
       {
         title: "서버 업로드 제로",
@@ -220,9 +220,9 @@ export const ko: SiteTranslations = {
           "이미지 디코딩, 물방울 굴절, 선화 추출, PNG 인코딩까지 모두 로컬 Canvas와 WebGL2 메모리에서 처리됩니다.",
       },
       {
-        title: "무계정 · 무광고 · 무과금",
+        title: "무계정 · 무과금",
         description:
-          "99가지 효과와 6색 프리셋 전부가 기본 개방되어 있으며 유료 결제나 광고 팝업이 전혀 없습니다.",
+          "99가지 효과와 6색 프리셋을 모두 무료로 사용할 수 있습니다.",
       },
       {
         title: "로컬 IndexedDB 안전 복구",
@@ -242,9 +242,9 @@ export const ko: SiteTranslations = {
     items: [
       {
         id: "offline",
-        question: "인터넷 연결이 전혀 없는 상태에서도 사용할 수 있나요?",
+        question: "인터넷 연결 없이 이미지를 편집하고 내보낼 수 있나요?",
         answer:
-          "네. iOS/Android 앱과 단일 파일 index.html 모두 모든 필터와 WebGL2 셰이더가 기기 내부에서 실행되므로 완전한 오프라인 환경에서도 정상 작동합니다.",
+          "네. iOS 및 Android 앱과 단일 파일 index.html에서 모든 필터와 WebGL2 셰이더가 오프라인으로 작동합니다. Android의 앱 오프닝 광고와 광고 개인정보 보호 관련 요청에는 인터넷 연결이 필요합니다.",
       },
       {
         id: "privacy",
@@ -266,9 +266,9 @@ export const ko: SiteTranslations = {
       },
       {
         id: "mobile",
-        question: "iOS와 Android 앱은 어떤 권한을 요청하나요?",
+        question: "이미지를 불러오거나 저장하려면 어떤 권한이 필요한가요?",
         answer:
-          "이미지를 불러오거나 저장할 때 필요한 사진·파일 접근 권한만 요청합니다(iOS 17.0+ / Android 7.0+). 위치 정보나 연락처 권한은 요구하지 않습니다.",
+          "이미지를 불러오거나 저장할 때 필요에 따라 사진 또는 파일 접근 권한을 요청합니다(iOS 17.0+ / Android 7.0+).",
       },
       {
         id: "license",
@@ -279,9 +279,9 @@ export const ko: SiteTranslations = {
     ],
   },
   footer: {
-    tagline: "무료 오픈소스 · 로컬 오프라인 멀티 레이어 워터마크 & 광학 스튜디오",
+    tagline: "무료 오픈소스 · 기기에서 편집하는 멀티 레이어 워터마크 & 광학 스튜디오",
     appIdLabel: "앱 식별자",
-    licenseText: "MIT 라이선스 · 영구 무료 및 무광고",
+    licenseText: "MIT 라이선스 · 영구 무료",
     githubLabel: "GitHub 저장소",
     supportEmailLabel: "고객 지원 이메일",
     languagesHeading: "지원 언어 (10개 언어 바로가기)",

@@ -15,7 +15,7 @@ export const jp: SiteTranslations = {
     openMenu: "メニューを開く",
   },
   hero: {
-    badge: "完全ローカル動作 · 無料オープンソース · iOS / Android",
+    badge: "オフライン画像編集 · 無料オープンソース · iOS / Android",
     title: "すべての透かしに、氷晶と翡翠のような光学的透明感を",
     subtitle:
       "透かし工房（Watermark Effect Studio）は 99 種類のリアルタイム光学質感＆透かしフィルターを搭載した軽量スタジオです。Canvas と WebGL2 により端末内で完結し、登録もアップロードも一切不要です。",
@@ -69,9 +69,9 @@ export const jp: SiteTranslations = {
       {
         id: "privacy",
         badge: "送信ゼロ",
-        title: "サーバー送信ゼロの完全ローカル処理",
+        title: "サーバーに送信しない端末内の画像処理",
         description:
-          "すべての処理は端末の Canvas と WebGL2 メモリ内で完結。IndexedDB 自動下書き保存により再読み込み時も即復元できます。",
+          "画像処理は端末の Canvas と WebGL2 メモリ内で完結。IndexedDB 自動下書き保存により再読み込み時も即復元できます。",
       },
       {
         id: "tauri",
@@ -175,7 +175,7 @@ export const jp: SiteTranslations = {
     eyebrow: "ダウンロード",
     title: "対応モバイルアプリを選択",
     subtitle:
-      "Tauri v2 で構築された軽量な iOS・Android ネイティブアプリを完全オフラインでご利用いただけます。",
+      "Tauri v2 で構築された軽量な iOS・Android ネイティブアプリで、画像の編集と書き出しをオフラインで行えます。",
     appIdLabel: "アプリ ID",
     cards: [
       {
@@ -201,7 +201,7 @@ export const jp: SiteTranslations = {
         bullets: [
           "GPU 描画有効化により高解像度キャンバスも軽快に動作",
           "IndexedDB 自動保存により意図しない終了後もレイヤーを復元",
-          "広告・常駐プロセス・不要な権限要求は一切なし",
+          "オンライン時に Google AdMob のアプリ起動時広告が表示されることがあります",
         ],
         primaryLabel: "Google Play で入手（審査中）",
         primaryHref: "#",
@@ -212,7 +212,7 @@ export const jp: SiteTranslations = {
     eyebrow: "プライバシーとオープンソース",
     title: "あなたの作品は、端末の外へ一歩も出ません",
     subtitle:
-      "透かし工房は純フロントエンド完結型です。画像を受け取るサーバーも、行動追跡も、アカウント登録も存在しません。",
+      "透かし工房は画像をアップロードせず、端末内で編集・書き出しを行います。Google AdMob のアプリ起動時広告は Android 版のみで表示されます。",
     pillars: [
       {
         title: "サーバー送信ゼロ",
@@ -220,7 +220,7 @@ export const jp: SiteTranslations = {
           "画像の読み込み、屈折計算、線画抽出、PNG エンコードまですべて端末メモリ内で処理されるため、機内モードでも同じ動作を確認できます。",
       },
       {
-        title: "登録不要・広告なし・完全無料",
+        title: "登録不要・完全無料",
         description:
           "99 種類のエフェクトと 6 色プリセットをすべて無制限に開放。課金ロックやサブスクリプションは一切ありません。",
       },
@@ -242,15 +242,15 @@ export const jp: SiteTranslations = {
     items: [
       {
         id: "offline",
-        question: "インターネットに接続していなくても使えますか？",
+        question: "オフラインで画像を編集・書き出しできますか？",
         answer:
-          "はい。iOS / Android アプリおよび単一ファイル版 index.html のどちらも、99 種類のエフェクトと WebGL2 シェーダーが端末内で動作するため完全オフラインで利用できます。",
+          "はい。iOS・Android アプリと単一ファイル版 index.html では、99 種類のエフェクトと WebGL2 シェーダーがオフラインで動作します。Android 版のアプリ起動時広告と広告のプライバシーに関するリクエストには通信が必要です。",
       },
       {
         id: "privacy",
         question: "読み込んだイラストや写真がサーバーに送信されることはありますか？",
         answer:
-          "一切ありません。すべての画像処理は端末のブラウザまたは WebView メモリ内で完結し、外部へ送信する通信機能自体を持っていません。",
+          "一切ありません。すべての画像処理は端末のブラウザまたは WebView メモリ内で完結し、画像を外部に送信する機能はありません。",
       },
       {
         id: "export",
@@ -266,9 +266,9 @@ export const jp: SiteTranslations = {
       },
       {
         id: "mobile",
-        question: "iOS / Android アプリではどのような権限が必要ですか？",
+        question: "画像の読み込みや保存にはどのような権限が必要ですか？",
         answer:
-          "画像を読み込む際と保存する際の写真・ファイルアクセス権限のみです（iOS 17.0+ / Android 7.0+）。位置情報や連絡先などの権限は要求しません。",
+          "画像の読み込みや保存の際に、必要に応じて写真またはファイルへのアクセス権限を求めます（iOS 17.0+ / Android 7.0+）。",
       },
       {
         id: "license",
@@ -281,7 +281,7 @@ export const jp: SiteTranslations = {
   footer: {
     tagline: "無料オープンソース · ローカル動作のマルチレイヤー透かし＆光学スタジオ",
     appIdLabel: "アプリ ID",
-    licenseText: "MIT ライセンス · 永久無料・広告なし",
+    licenseText: "MIT ライセンス · 永久無料",
     githubLabel: "GitHub リポジトリ",
     supportEmailLabel: "サポートメール",
     languagesHeading: "対応言語（10 言語へ直接移動）",

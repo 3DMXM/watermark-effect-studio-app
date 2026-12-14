@@ -15,7 +15,7 @@ export const zh: SiteTranslations = {
     openMenu: "打开菜单",
   },
   hero: {
-    badge: "纯本地离线 · 永久免费开源 · iOS / Android",
+    badge: "离线图像编辑 · 永久免费开源 · iOS / Android",
     title: "让每一枚水印，都折射冰晶与玉石的光学质感",
     subtitle:
       "水印工坊（Watermark Effect Studio）将 99 款实时光学与水印质感滤镜装进轻量化工作台。100% 本地 Canvas 与 WebGL2 运算，无需登录、永不上传原图。",
@@ -175,7 +175,7 @@ export const zh: SiteTranslations = {
     eyebrow: "客户端下载",
     title: "选择适合你的移动客户端",
     subtitle:
-      "提供基于 Tauri v2 封装的 iOS 与 Android 原生客户端，纯本地离线运行，安装即用。",
+      "提供基于 Tauri v2 封装的 iOS 与 Android 原生客户端，图像编辑与导出均可离线完成。",
     appIdLabel: "应用标识",
     cards: [
       {
@@ -201,7 +201,7 @@ export const zh: SiteTranslations = {
         bullets: [
           "开启硬件加速渲染，大尺寸画布与批量导出更稳定",
           "支持本地草稿 IndexedDB 自动存盘，重进一键恢复图层",
-          "零广告、零后台常驻、零多余权限索取",
+          "联网时可能展示 Google AdMob 开屏广告",
         ],
         primaryLabel: "前往 Google Play 下载（审核中）",
         primaryHref: "#",
@@ -212,7 +212,7 @@ export const zh: SiteTranslations = {
     eyebrow: "隐私安全与开源声明",
     title: "你的作品只留在你自己的设备里",
     subtitle:
-      "水印工坊（Watermark Effect Studio）采用纯前端本地计算架构，无后端服务器接收图片，也绝不追踪个人创作记录。",
+      "水印工坊（Watermark Effect Studio）在设备本地编辑和导出图像，不上传图片。Google AdMob 开屏广告仅适用于 Android 版。",
     pillars: [
       {
         title: "零服务器上传",
@@ -220,9 +220,9 @@ export const zh: SiteTranslations = {
           "所有底图加载、水滴折射计算、线稿提取与高清导出都在本地内存中的 Canvas 与 WebGL2 内完成，网络断开亦可正常处理。",
       },
       {
-        title: "无账号、无广告、无内购",
+        title: "无账号、无内购",
         description:
-          "打开即用全部 99 款效果与 6 色预设，没有任何付费墙、订阅限制、强制登录或弹窗广告。",
+          "打开即用全部 99 款效果与 6 色预设，无需付费、订阅或登录。",
       },
       {
         title: "本地 IndexedDB 容灾保护",
@@ -242,9 +242,9 @@ export const zh: SiteTranslations = {
     items: [
       {
         id: "offline",
-        question: "完全断网的环境下可以使用水印工坊吗？",
+        question: "断网时可以编辑和导出图片吗？",
         answer:
-          "可以。无论是 iOS/Android 原生客户端，还是从 GitHub 仓库保存的单个 index.html 离线文件，所有 99 款滤镜算法与调色板都内嵌在本地运行，不依赖任何云端接口。",
+          "可以。iOS 和 Android 原生客户端及从 GitHub 下载的单文件版 index.html 均可离线使用所有 99 款滤镜和调色板。Android 版的开屏广告和广告隐私请求需要联网。",
       },
       {
         id: "privacy",
@@ -266,9 +266,9 @@ export const zh: SiteTranslations = {
       },
       {
         id: "mobile",
-        question: "iOS 和 Android 客户端需要哪些系统权限？",
+        question: "导入和保存图片需要哪些系统权限？",
         answer:
-          "移动端仅在导入本地图片与导出成品时请求相册读取/保存权限（Android 7.0+ / iOS 17.0+），不索取定位、通讯录或后台常驻权限。",
+          "在导入或保存图片时，应用会按需请求访问相册或文件（Android 7.0+ / iOS 17.0+）。",
       },
       {
         id: "license",
@@ -281,7 +281,7 @@ export const zh: SiteTranslations = {
   footer: {
     tagline: "纯前端免费开源 · 多图层实时水印排版与光学滤镜工作台",
     appIdLabel: "应用标识",
-    licenseText: "MIT 开源协议 · 永久免费无广告",
+    licenseText: "MIT 开源协议 · 永久免费",
     githubLabel: "GitHub 开源仓库",
     supportEmailLabel: "客服邮箱",
     languagesHeading: "支持语言（10 种语言直达）",

@@ -15,7 +15,7 @@ export const en: SiteTranslations = {
     openMenu: "Open menu",
   },
   hero: {
-    badge: "100% Local Offline · Free & Open Source · iOS / Android",
+    badge: "Offline Image Editing · Free & Open Source · iOS / Android",
     title: "Refract every watermark with crystal, frost, and jade craftsmanship",
     subtitle:
       "Watermark Effect Studio packs 99 real-time optical and anti-theft watermark filters into a minimalist workspace. Powered 100% locally by Canvas and WebGL2—no sign-up, no server uploads.",
@@ -201,7 +201,7 @@ export const en: SiteTranslations = {
         bullets: [
           "Hardware-accelerated WebView for smooth large-canvas editing",
           "Automatic local IndexedDB draft recovery after interruptions",
-          "Zero ads, zero background services, minimal permissions",
+          "May show a Google AdMob app open ad when online",
         ],
         primaryLabel: "Get it on Google Play (In Review)",
         primaryHref: "#",
@@ -212,7 +212,7 @@ export const en: SiteTranslations = {
     eyebrow: "Privacy & Open Source",
     title: "Your artwork never leaves your device",
     subtitle:
-      "Watermark Effect Studio executes every shader and export purely client-side. There is no upload backend, no analytics tracker, and no account wall.",
+      "Watermark Effect Studio processes and exports images on your device without uploads. Only the Android app may show Google AdMob app open ads.",
     pillars: [
       {
         title: "Zero Server Uploads",
@@ -220,9 +220,9 @@ export const en: SiteTranslations = {
           "Image decoding, droplet refraction, line-art extraction, and PNG encoding all stay in local Canvas and WebGL2 memory—verifiable offline.",
       },
       {
-        title: "No Accounts, Ads, or Paywalls",
+        title: "No Accounts or Paywalls",
         description:
-          "Every single one of the 99 effects and 6-color presets is unlocked by default with zero subscriptions or intrusive prompts.",
+          "All 99 effects and 6-color presets are unlocked by default without a subscription.",
       },
       {
         title: "Local IndexedDB Recovery",
@@ -242,15 +242,15 @@ export const en: SiteTranslations = {
     items: [
       {
         id: "offline",
-        question: "Does Watermark Effect Studio work completely offline?",
+        question: "Can I edit and export images offline?",
         answer:
-          "Yes. Both the iOS/Android native apps and the standalone single-file index.html run every filter, color preset, and WebGL2 shader locally without internet access.",
+          "Yes. The iOS and Android apps and the standalone index.html run every filter, color preset, and WebGL2 shader without internet access. Android app open ads and ad privacy requests require a connection.",
       },
       {
         id: "privacy",
         question: "Are my illustrations or photos ever uploaded to any server?",
         answer:
-          "Never. All pixel processing occurs locally inside your device's Canvas and WebGL2 memory. You can turn off Wi-Fi or cellular data and everything works identically.",
+          "Never. All pixel processing occurs locally inside your device's Canvas and WebGL2 memory, even when Wi-Fi and cellular data are off.",
       },
       {
         id: "export",
@@ -266,9 +266,9 @@ export const en: SiteTranslations = {
       },
       {
         id: "mobile",
-        question: "What permissions do the iOS and Android apps require?",
+        question: "What permissions are needed to import or save images?",
         answer:
-          "Only standard photo/file access when you choose to import or save images (iOS 17.0+ and Android 7.0+ / API 24+). No location, contacts, or background tracking permissions are requested.",
+          "The app requests access to photos or files as needed when you import or save images (iOS 17.0+ and Android 7.0+ / API 24+).",
       },
       {
         id: "license",
@@ -281,7 +281,7 @@ export const en: SiteTranslations = {
   footer: {
     tagline: "Free & open-source local multi-layer watermark & optical shader studio",
     appIdLabel: "App ID",
-    licenseText: "MIT License · Free & Ad-Free Forever",
+    licenseText: "MIT License · Free Forever",
     githubLabel: "GitHub Repository",
     supportEmailLabel: "Support Email",
     languagesHeading: "Available in 10 Languages",

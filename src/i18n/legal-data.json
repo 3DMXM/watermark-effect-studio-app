@@ -1,5 +1,5 @@
 {
-  "effectiveDate": "2026-12-10",
+  "effectiveDate": "2026-12-14",
   "developer": "Shanghai Glosc Technology Co., Ltd (Glosc AI)",
   "contactUrl": "https://github.com/anzhe7228/watermark-effect-studio/issues",
   "zh": {
@@ -16,12 +16,12 @@
       "badge": "隐私与数据安全声明",
       "title": "隐私政策 — 水印工坊",
       "metaTitle": "隐私政策 — 水印工坊 (Watermark Effect Studio)",
-      "description": "水印工坊（com.gloscai.watermark）纯本地离线图像处理隐私政策：零账号体系、零数据收集、零广告与追踪 SDK，所有图片仅在设备本地内存中处理。",
-      "intro": "水印工坊（Watermark Effect Studio，包名 / Bundle ID：com.gloscai.watermark）由个人开源贡献与 Shanghai Glosc Technology Co., Ltd（Glosc AI）共同维护发布。我们坚持“100% 本地运算、零数据收集”原则，任何情况下都不会收集、上传、出售或共享您的个人数据或图片内容。",
+      "description": "水印工坊（com.gloscai.watermark）隐私政策说明了设备本地的图像处理，以及 Android 版的 Google AdMob 开屏广告和广告隐私选项。",
+      "intro": "水印工坊（Watermark Effect Studio，包名 / Bundle ID：com.gloscai.watermark）由个人开源贡献与 Shanghai Glosc Technology Co., Ltd（Glosc AI）共同维护发布。应用无需账号，图像编辑与导出均在设备本地进行。iOS 版和网页版不接入下述 Android 版的 Google 开屏广告和广告隐私服务。",
       "sections": [
         {
-          "heading": "1. 我们不收集任何个人数据",
-          "body": "本应用无需注册登录，不收集姓名、邮箱、手机号、设备广告标识符（IDFA / GAID）、位置信息、IP 地址或使用行为遥测数据。应用内不包含任何第三方统计分析 SDK、广告 SDK 或追踪组件。"
+          "heading": "1. Android 开屏广告与隐私选项",
+          "body": "Android 版使用 Google AdMob（Google Mobile Ads Next-Gen SDK）加载开屏广告。该 SDK 可能自动收集和共享 IP 地址（可用于推断大致位置）、应用启动与点击或视频观看等互动信息、崩溃日志与启动耗时等诊断信息，以及设备和账号标识符（如可用的 Android 广告 ID、应用集 ID，以及适用时与设备上已登录账号关联的其他标识符）。本应用不请求系统定位权限。Google 将相关数据用于广告投放（如适用，包括个性化广告）、分析与衡量以及防范欺诈。广告 SDK 收集的数据在传输时使用 TLS 加密，不包含您编辑的图片或草稿。Google 用户消息平台（UMP）用于检查广告同意状态，并在需要时显示隐私提示。在适用情况下，您可从 Android 应用内的「隐私政策」打开「广告隐私选项」，更改广告隐私选择或撤回同意。Google 对相关数据的使用说明见 https://policies.google.com/technologies/partner-sites"
         },
         {
           "heading": "2. 本地图像处理与草稿缓存",
@@ -29,15 +29,15 @@
         },
         {
           "heading": "3. 设备权限说明",
-          "body": "应用仅在您主动触发对应功能时向系统请求最小必要权限：（1）相册 / 文件选择器：仅用于读取您手动挑选的底图或水印素材；（2）相机（如您主动调用拍照导入）：仅用于现场拍摄图片进入本地画布处理；（3）本地文件导出 / 相册写入：仅用于将您确认导出的高清 PNG 成品保存至设备「文件」或「下载」目录。"
+          "body": "图像编辑相关的权限仅在您主动触发对应功能时请求：（1）相册 / 文件选择器：仅用于读取您手动挑选的底图或水印素材；（2）相机（如您主动调用拍照导入）：仅用于现场拍摄图片进入本地画布处理；（3）本地文件导出 / 相册写入：仅用于将您确认导出的高清 PNG 成品保存至设备「文件」或「下载」目录。"
         },
         {
           "heading": "4. 儿童隐私保护",
-          "body": "本应用不针对儿童进行任何数据收集，且完全离线运行，不涉及账户系统、社交聊天或在线支付功能，符合全球儿童在线隐私保护规范（COPPA / GDPR-K）。"
+          "body": "图像编辑功能无需账号，不涉及社交聊天或在线支付。如您对儿童隐私或第 1 节所述 Android 广告服务的数据处理有疑问，请通过第 6 节的方式联系我们。"
         },
         {
           "heading": "5. 开源透明与政策更新",
-          "body": "本项目核心代码以 MIT 开源协议公开在 GitHub，任何人均可审计其完全本地化的运行逻辑。若未来版本因新增功能需要调整权限或隐私声明，我们将在应用更新及本页面同步公布最新生效日期。"
+          "body": "本项目核心代码以 MIT 开源协议公开在 GitHub，任何人均可审计其本地图像处理逻辑。若未来版本因新增功能需要调整权限或隐私声明，我们将在应用更新及本页面同步公布最新生效日期。"
         },
         {
           "heading": "6. 联系我们",
@@ -50,7 +50,7 @@
       "title": "技术支持 — 水印工坊",
       "metaTitle": "技术支持 — 水印工坊 (Watermark Effect Studio)",
       "description": "水印工坊（com.gloscai.watermark）iOS、Android 与网页版使用帮助、导出文件查找路径及问题反馈渠道。",
-      "intro": "感谢使用水印工坊（Watermark Effect Studio）。由于本应用采用纯本地离线架构运行，绝大多数操作无需联网即可秒开使用。如果您在使用或导出过程中遇到问题，可参考以下常见指引或通过 GitHub 联系我们。",
+      "intro": "感谢使用水印工坊（Watermark Effect Studio）。图像编辑与导出无需联网。Android 版的开屏广告和广告隐私请求需要联网。如果您在使用或导出过程中遇到问题，可参考以下常见指引或通过 GitHub 联系我们。",
       "sections": [
         {
           "heading": "1. 导出的 PNG 图片保存在哪里？",
@@ -61,7 +61,7 @@
           "body": "高像素底图搭配 WebGL2 折光/冰霜双层渲染会消耗较多显存。建议在「画布与导出」标签页合理控制画布分辨率，避免同时开启过多未合并的实时高消耗图层；应用内置本地 IndexedDB 自动快照，重开应用后可通过顶部「恢复草稿」找回最近编辑状态。"
         },
         {
-          "heading": "3. 完全离线与单文件使用",
+          "heading": "3. 离线编辑与单文件使用",
           "body": "iOS 与 Android 原生客户端已将核心引擎全部打包进本地安装包，飞行模式下亦可完整使用全部 99 款滤镜与多图层编辑功能。您也可以从 GitHub 仓库下载单文件版 index.html 在任意电脑或平板浏览器中离线打开。"
         },
         {
@@ -85,12 +85,12 @@
       "badge": "Privacy & Data Safety",
       "title": "Privacy Policy — Watermark Effect Studio",
       "metaTitle": "Privacy Policy — Watermark Effect Studio",
-      "description": "Privacy Policy for Watermark Effect Studio (com.gloscai.watermark): 100% on-device offline processing, zero data collection, zero analytics or ad SDKs.",
-      "intro": "Watermark Effect Studio (Application / Bundle ID: com.gloscai.watermark) is published by Shanghai Glosc Technology Co., Ltd (Glosc AI) as a free, open-source, offline-first utility. We strictly adhere to a zero-data-collection architecture: we never collect, transmit, sell, or share your personal information or images.",
+      "description": "The Privacy Policy for Watermark Effect Studio (com.gloscai.watermark) covers on-device image processing, Google AdMob app open ads on Android, and ad privacy options.",
+      "intro": "Watermark Effect Studio (Application / Bundle ID: com.gloscai.watermark) is published by Shanghai Glosc Technology Co., Ltd (Glosc AI) as a free, open-source, offline-first utility. No account is required, and image editing and export stay on your device. The iOS and web versions do not use the Google app open ads or ad privacy services described below for Android.",
       "sections": [
         {
-          "heading": "1. Zero Personal Data Collection",
-          "body": "This app requires no account or sign-in. It does not collect names, email addresses, phone numbers, advertising IDs (IDFA / GAID), precise or coarse location, IP addresses, or usage telemetry. There are no third-party analytics, crash-reporting trackers, or advertising SDKs bundled in the app."
+          "heading": "1. Android App Open Ads and Privacy Options",
+          "body": "The Android app uses Google AdMob (Google Mobile Ads Next-Gen SDK) to load app open ads. The SDK may automatically collect and share IP addresses to estimate approximate location. This app does not request Android location permissions. It may also automatically collect and share interactions such as app launches, taps, and video views, along with diagnostics such as crash logs and launch times. Identifiers may include the Android advertising ID where available, the app set ID, and other identifiers associated with accounts signed in on the device where applicable. Google uses this data to serve ads (including personalized ads where applicable), measure and analyze performance, and help prevent fraud. The ads SDK sends the data it collects over TLS and does not receive your images or drafts. Google's User Messaging Platform (UMP) checks your ad consent status and shows privacy messages when required. Where applicable, open “Ad privacy options” in the Android app's Privacy Policy to change your ad privacy choices or withdraw consent. For more on how Google uses this data, see https://policies.google.com/technologies/partner-sites"
         },
         {
           "heading": "2. 100% On-Device Image Processing & Draft Storage",
@@ -98,15 +98,15 @@
         },
         {
           "heading": "3. Device Permissions Transparency",
-          "body": "Permissions are requested only when you explicitly invoke the corresponding feature: (1) Photo Library / System File Picker — solely to load images you select into the local editor; (2) Camera — solely if you choose to capture a photo directly into the workspace; (3) Local Storage / Photo Save — solely to export your finished PNG files to your device's Files, Downloads, or Photos."
+          "body": "Image editing permissions are requested only when you explicitly invoke the corresponding feature: (1) Photo Library / System File Picker — solely to load images you select into the local editor; (2) Camera — solely if you choose to capture a photo directly into the workspace; (3) Local Storage / Photo Save — solely to export your finished PNG files to your device's Files, Downloads, or Photos."
         },
         {
           "heading": "4. Children's Privacy",
-          "body": "Because Watermark Effect Studio operates completely offline and collects zero personal data from any user, it complies with global children's privacy standards including COPPA and GDPR-K."
+          "body": "The image editor does not require an account and does not include social chat or online payments. For questions about children's privacy or how the Android ad service described in Section 1 handles data, please contact us as described in Section 6."
         },
         {
           "heading": "5. Open-Source Transparency & Policy Updates",
-          "body": "The core application is open source under the MIT License on GitHub so anyone can independently audit its offline behavior. Any future updates to this Privacy Policy will be reflected on this page with an updated effective date."
+          "body": "The core application is open source under the MIT License on GitHub so anyone can independently audit how images are processed on-device. Any future updates to this Privacy Policy will be reflected on this page with an updated effective date."
         },
         {
           "heading": "6. Contact Us",
@@ -119,7 +119,7 @@
       "title": "Support — Watermark Effect Studio",
       "metaTitle": "Support — Watermark Effect Studio",
       "description": "Help, export file locations, troubleshooting tips, and issue reporting for Watermark Effect Studio on iOS, Android, and Web.",
-      "intro": "Thank you for using Watermark Effect Studio. Everything runs locally on your device without requiring an internet connection. Below are answers to common questions and ways to reach us.",
+      "intro": "Thank you for using Watermark Effect Studio. Image editing and export work offline. Android app open ads and ad privacy requests need an internet connection. Below are answers to common questions and ways to reach us.",
       "sections": [
         {
           "heading": "1. Where are exported PNG images saved?",
@@ -130,7 +130,7 @@
           "body": "Real-time WebGL2 refraction and multi-layer frost effects use GPU memory proportional to canvas resolution. If your device has limited RAM, keep canvas dimensions balanced in the Canvas & Export tab. The app automatically saves local recovery snapshots in IndexedDB so you can restore recent layers after restarting."
         },
         {
-          "heading": "3. Offline & Single-File Usage",
+          "heading": "3. Offline Editing & Single-File Usage",
           "body": "All 99 optical filters, preset palettes, and multi-layer editing tools are bundled directly inside the iOS and Android apps and work in Airplane Mode. You can also download the standalone index.html from GitHub for offline desktop or tablet browser use."
         },
         {

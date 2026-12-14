@@ -15,14 +15,14 @@ export const de: SiteTranslations = {
     openMenu: "Menü öffnen",
   },
   hero: {
-    badge: "100 % Lokal & Offline · Kostenlos & Open Source · iOS / Android",
+    badge: "Offline-Bildbearbeitung · Kostenlos & Open Source · iOS / Android",
     title: "Verleihen Sie jedem Wasserzeichen kristalline Lichtbrechung und Jadeglanz",
     subtitle:
       "Wasserzeichen-Studio (Watermark Effect Studio) vereint 99 optische Echtzeit- und Schutzfilter in einem schlanken Arbeitsbereich. 100 % lokale Berechnung via Canvas und WebGL2 – ohne Anmeldung und ohne Server-Upload.",
     ctaIos: "Für iOS laden",
     ctaAndroid: "Für Android laden",
     statEffects: "99 Echtzeit-Filter",
-    statLocal: "100 % lokal & offline",
+    statLocal: "100 % lokale Bildverarbeitung",
     statLicense: "MIT Open Source",
     previewTitle: "Echte App-Oberfläche",
     previewSubtitle: "Native helle und dunkle mobile Ansicht",
@@ -69,9 +69,9 @@ export const de: SiteTranslations = {
       {
         id: "privacy",
         badge: "Kein Upload",
-        title: "100 % lokale Verarbeitung ohne Server",
+        title: "100 % lokale Bildverarbeitung ohne Upload",
         description:
-          "Alle Daten bleiben im lokalen Canvas- und WebGL2-Speicher – inklusive automatischer IndexedDB-Entwurfssicherung.",
+          "Bilder werden lokal mit Canvas und WebGL2 verarbeitet. Entwürfe werden automatisch in IndexedDB auf Ihrem Gerät gesichert.",
       },
       {
         id: "tauri",
@@ -175,7 +175,7 @@ export const de: SiteTranslations = {
     eyebrow: "Download",
     title: "Mobile App herunterladen",
     subtitle:
-      "Native Tauri-v2-Apps für iOS und Android – 100 % lokal und ohne Internetverbindung nutzbar.",
+      "Native Tauri-v2-Apps für iOS und Android mit Bildbearbeitung und Export ohne Internetverbindung.",
     appIdLabel: "App-ID",
     cards: [
       {
@@ -201,7 +201,7 @@ export const de: SiteTranslations = {
         bullets: [
           "Hardwarebeschleunigte Darstellung für große Leinwände",
           "Automatische lokale IndexedDB-Wiederherstellung bei Neustarts",
-          "Keine Werbung, keine Hintergrunddienste, minimale Berechtigungen",
+          "Bei bestehender Internetverbindung kann beim App-Start eine Anzeige von Google AdMob erscheinen",
         ],
         primaryLabel: "Bei Google Play laden (In Prüfung)",
         primaryHref: "#",
@@ -212,7 +212,7 @@ export const de: SiteTranslations = {
     eyebrow: "Datenschutz & Open Source",
     title: "Ihre Werke verlassen niemals Ihr Gerät",
     subtitle:
-      "Wasserzeichen-Studio arbeitet rein lokal im Browser bzw. WebView. Es gibt keinen Upload-Server, kein Tracking und keinen Login-Zwang.",
+      "Wasserzeichen-Studio verarbeitet und exportiert Bilder lokal auf Ihrem Gerät, ohne sie hochzuladen. Anzeigen von Google AdMob beim App-Start gibt es nur auf Android.",
     pillars: [
       {
         title: "Null Server-Uploads",
@@ -220,7 +220,7 @@ export const de: SiteTranslations = {
           "Bilddekodierung, Tropfenbrechung, Lineart-Extraktion und PNG-Export erfolgen ausschließlich im lokalen Speicher via Canvas und WebGL2.",
       },
       {
-        title: "Ohne Konto, Werbung & Abo",
+        title: "Ohne Konto oder Abo",
         description:
           "Alle 99 Effekte und 6-Farben-Paletten sind von Anfang an vollständig freigeschaltet – dauerhaft kostenfrei.",
       },
@@ -242,9 +242,9 @@ export const de: SiteTranslations = {
     items: [
       {
         id: "offline",
-        question: "Funktioniert Wasserzeichen-Studio komplett ohne Internet?",
+        question: "Kann ich Bilder ohne Internet bearbeiten und exportieren?",
         answer:
-          "Ja. Sowohl die iOS-/Android-Apps als auch die einzelne index.html-Datei führen alle 99 Filter und WebGL2-Shader lokal ohne Netzwerkverbindung aus.",
+          "Ja. Die iOS- und Android-Apps sowie die einzelne index.html-Datei führen alle 99 Filter und WebGL2-Shader offline aus. Anzeigen beim App-Start und Abfragen zum Werbedatenschutz benötigen auf Android eine Internetverbindung.",
       },
       {
         id: "privacy",
@@ -266,9 +266,9 @@ export const de: SiteTranslations = {
       },
       {
         id: "mobile",
-        question: "Welche Berechtigungen benötigen die iOS- und Android-Apps?",
+        question: "Welche Berechtigungen sind für den Bildimport und -export nötig?",
         answer:
-          "Lediglich Zugriff auf Fotos bzw. Dateien beim Importieren oder Speichern (iOS 17.0+ / Android 7.0+). Standort- oder Kontaktdaten werden nicht abgefragt.",
+          "Beim Importieren oder Speichern fragt die App bei Bedarf nach Zugriff auf Fotos oder Dateien (iOS 17.0+ / Android 7.0+).",
       },
       {
         id: "license",
@@ -281,7 +281,7 @@ export const de: SiteTranslations = {
   footer: {
     tagline: "Kostenloses Open-Source-Studio für lokale Mehrschicht-Wasserzeichen & optische Shader",
     appIdLabel: "App-ID",
-    licenseText: "MIT-Lizenz · Dauerhaft kostenlos & werbefrei",
+    licenseText: "MIT-Lizenz · Dauerhaft kostenlos",
     githubLabel: "GitHub-Repository",
     supportEmailLabel: "Support-E-Mail",
     languagesHeading: "In 10 Sprachen verfügbar",

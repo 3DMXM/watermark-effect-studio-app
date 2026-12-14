@@ -15,14 +15,14 @@ export const fr: SiteTranslations = {
     openMenu: "Ouvrir le menu",
   },
   hero: {
-    badge: "100 % Local Hors Ligne · Gratuit & Open Source · iOS / Android",
+    badge: "Retouche d’images hors ligne · Gratuit & Open Source · iOS / Android",
     title: "Sublimez chaque filigrane avec une réfraction cristalline et givrée",
     subtitle:
-      "Atelier Filigrane (Watermark Effect Studio) réunit 99 effets optiques et filtres de protection en temps réel. Tout est calculé localement via Canvas et WebGL2, sans compte ni envoi de fichiers.",
+      "Atelier Filigrane (Watermark Effect Studio) réunit 99 effets optiques et filtres de protection en temps réel. Les images sont traitées localement via Canvas et WebGL2, sans compte ni envoi de fichiers.",
     ctaIos: "Version iOS",
     ctaAndroid: "Version Android",
     statEffects: "99 effets en direct",
-    statLocal: "100 % local et hors ligne",
+    statLocal: "Traitement d’images 100 % local",
     statLicense: "Open source MIT",
     previewTitle: "Aperçu réel de l'application",
     previewSubtitle: "Interface mobile native en thème clair et sombre",
@@ -69,7 +69,7 @@ export const fr: SiteTranslations = {
       {
         id: "privacy",
         badge: "Zéro Envoi",
-        title: "Traitement 100 % local sans aucun serveur",
+        title: "Traitement d’images 100 % local",
         description:
           "Vos œuvres restent dans la mémoire Canvas et WebGL2 de l'appareil, avec sauvegarde automatique locale IndexedDB contre les fermetures.",
       },
@@ -175,7 +175,7 @@ export const fr: SiteTranslations = {
     eyebrow: "Téléchargement",
     title: "Choisissez votre application mobile",
     subtitle:
-      "Applications natives légères Tauri v2 pour iOS et Android, entièrement fonctionnelles hors ligne sur votre appareil.",
+      "Applications natives légères Tauri v2 pour iOS et Android, avec retouche et export d’images hors ligne.",
     appIdLabel: "Identifiant App",
     cards: [
       {
@@ -201,7 +201,7 @@ export const fr: SiteTranslations = {
         bullets: [
           "Rendu matériel fluide sur grands canevas et exports par lot",
           "Sauvegarde locale automatique IndexedDB en cas d'interruption",
-          "Sans publicité, sans service caché, permissions strictement minimales",
+          "Une annonce Google AdMob peut s’afficher à l’ouverture de l’application si vous êtes en ligne",
         ],
         primaryLabel: "Disponible sur Google Play (En validation)",
         primaryHref: "#",
@@ -212,7 +212,7 @@ export const fr: SiteTranslations = {
     eyebrow: "Confidentialité & Open Source",
     title: "Vos créations ne quittent jamais votre appareil",
     subtitle:
-      "Atelier Filigrane fonctionne exclusivement côté client. Aucun serveur ne reçoit vos images et aucune télémétrie n'est collectée.",
+      "Atelier Filigrane traite et exporte les images sur votre appareil sans les envoyer à un serveur. Les annonces Google AdMob à l’ouverture de l’application sont réservées à Android.",
     pillars: [
       {
         title: "Zéro envoi serveur",
@@ -220,7 +220,7 @@ export const fr: SiteTranslations = {
           "Le décodage, la réfraction optique, l'extraction de traits et l'encodage PNG s'exécutent dans la mémoire locale Canvas/WebGL2.",
       },
       {
-        title: "Sans compte, ni publicité, ni paiement",
+        title: "Sans compte ni paiement",
         description:
           "Les 99 filtres et palettes 6 couleurs sont accessibles gratuitement sans abonnement ni mur payant.",
       },
@@ -242,9 +242,9 @@ export const fr: SiteTranslations = {
     items: [
       {
         id: "offline",
-        question: "Puis-je utiliser Atelier Filigrane totalement hors ligne ?",
+        question: "Puis-je retoucher et exporter des images hors ligne ?",
         answer:
-          "Oui. Les applications iOS/Android comme le fichier autonome index.html embarquent tous les filtres et shaders WebGL2 en local sans aucune connexion requise.",
+          "Oui. Tous les filtres et shaders WebGL2 fonctionnent hors ligne dans les applications iOS et Android et dans le fichier autonome index.html. Sur Android, les annonces à l’ouverture et les demandes liées à la confidentialité publicitaire nécessitent une connexion.",
       },
       {
         id: "privacy",
@@ -266,9 +266,9 @@ export const fr: SiteTranslations = {
       },
       {
         id: "mobile",
-        question: "Quelles autorisations demandent les versions iOS et Android ?",
+        question: "Quelles autorisations sont nécessaires pour importer ou enregistrer des images ?",
         answer:
-          "Uniquement l'accès aux photos ou fichiers lorsque vous importez ou enregistrez une image (iOS 17.0+ et Android 7.0+). Aucune géolocalisation ni accès aux contacts.",
+          "L’application demande l’accès aux photos ou aux fichiers si nécessaire pour importer ou enregistrer des images (iOS 17.0+ et Android 7.0+).",
       },
       {
         id: "license",
@@ -281,7 +281,7 @@ export const fr: SiteTranslations = {
   footer: {
     tagline: "Studio local open source de filigranes multicouches et filtres optiques",
     appIdLabel: "Identifiant App",
-    licenseText: "Licence MIT · Gratuit et sans publicité",
+    licenseText: "Licence MIT · Gratuit",
     githubLabel: "Dépôt GitHub",
     supportEmailLabel: "E-mail d'assistance",
     languagesHeading: "Disponible en 10 langues",
